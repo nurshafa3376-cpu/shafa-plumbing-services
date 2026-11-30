@@ -63,6 +63,17 @@ summary:focus-visible {
   text-transform: uppercase;
 }
 
+.home-page .hero-areas {
+  margin-top: 14px;
+  color: var(--shafa-ice);
+}
+
+.home-page .hero-areas a {
+  color: white;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
 .home-page .hero h1 {
   font-size: clamp(38px, 5.4vw, 72px);
   line-height: .99;
