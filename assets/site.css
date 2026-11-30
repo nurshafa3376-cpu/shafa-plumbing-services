@@ -1,0 +1,121 @@
+:root {
+  --shafa-navy: #123653;
+  --shafa-deep: #0b2239;
+  --shafa-orange: #f59e0b;
+  --shafa-ice: #e0eaf2;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--shafa-orange);
+  outline-offset: 3px;
+}
+
+.btn.btn-wa[href^="sms:"] {
+  background: var(--shafa-navy);
+  color: white;
+  border: 1px solid #6e879d;
+}
+
+.stickybar a {
+  min-width: 0;
+}
+
+.home-page .header-in {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-page .header-book {
+  flex-shrink: 0;
+}
+
+.home-page .emergency a {
+  color: inherit;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+.home-page .hero {
+  background: var(--shafa-deep);
+}
+
+.home-page .hero-bg {
+  left: 33%;
+}
+
+.home-page .hero-bg::after {
+  background: linear-gradient(90deg, #0b2239 0%, rgba(11, 34, 57, .2) 70%);
+}
+
+.home-page .hero-in {
+  padding: clamp(64px, 9vw, 126px) 0;
+  max-width: 660px;
+}
+
+.home-page .hero h1 {
+  font-size: clamp(38px, 5.4vw, 72px);
+  line-height: .99;
+  letter-spacing: -.045em;
+  max-width: 620px;
+  text-wrap: balance;
+}
+
+.home-page .hero-ctas .btn-call {
+  background: white;
+  color: var(--shafa-deep);
+}
+
+.home-page .trust {
+  border-top: 1px solid rgba(224, 234, 242, .22);
+}
+
+.home-page .svc-card .sc-body {
+  border-top: 3px solid var(--shafa-orange);
+}
+
+.home-page main [id] {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 700px) {
+  .home-page .hero-bg {
+    left: 0;
+  }
+
+  .home-page .hero-bg::after {
+    background: linear-gradient(90deg, rgba(11, 34, 57, .96), rgba(11, 34, 57, .64));
+  }
+
+  .home-page .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-page .hero-ctas .btn {
+    padding-inline: 8px;
+  }
+
+  .home-page .hero-ctas .btn-call {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 400px) {
+  .home-page .header-in {
+    gap: 8px;
+  }
+
+  .home-page .header-book {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  html:has(.stickybar) {
+    scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
