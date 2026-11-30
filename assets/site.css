@@ -54,6 +54,15 @@ summary:focus-visible {
   max-width: 660px;
 }
 
+.home-page .hero-ownership {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
 .home-page .hero h1 {
   font-size: clamp(38px, 5.4vw, 72px);
   line-height: .99;
