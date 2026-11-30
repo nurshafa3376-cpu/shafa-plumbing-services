@@ -87,7 +87,7 @@ summary:focus-visible {
   color: var(--shafa-deep);
 }
 
-.home-page .btn-whatsapp {
+.btn.btn-whatsapp {
   background: #116746;
   color: white;
 }
@@ -138,5 +138,62 @@ summary:focus-visible {
 @media (max-width: 900px) {
   html:has(.stickybar) {
     scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+.area-booking-note {
+  margin-top: 14px;
+}
+
+.area-focus {
+  padding: 28px 0;
+}
+
+.area-service-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.area-service-options li {
+  border: 1px solid var(--line, #cad9e5);
+  border-top: 3px solid var(--shafa-orange);
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.area-service-options a {
+  color: inherit;
+  font-weight: 800;
+}
+
+.area-service-options p,
+.area-job p {
+  margin: 8px 0 0;
+}
+
+.area-job {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  margin: 24px 0 0;
+}
+
+.area-job img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .area-service-options,
+  .area-job {
+    grid-template-columns: 1fr;
   }
 }
