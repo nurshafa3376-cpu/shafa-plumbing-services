@@ -67,6 +67,11 @@ summary:focus-visible {
   color: var(--shafa-deep);
 }
 
+.home-page .btn-whatsapp {
+  background: #116746;
+  color: white;
+}
+
 .home-page .trust {
   border-top: 1px solid rgba(224, 234, 242, .22);
 }
@@ -97,10 +102,6 @@ summary:focus-visible {
     padding-inline: 8px;
   }
 
-  .home-page .hero-ctas .btn-call {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 }
 
 @media (max-width: 400px) {
