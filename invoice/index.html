@@ -603,8 +603,11 @@ function renderPayments(){
   main.innerHTML = h;
 }
 
-function annualReport(year){
-  const matches = entry => (entry.date || "").startsWith(year + "-");
+function annualReport(year, endMonthDay = "12-31"){
+  const matches = entry => {
+    const date = entry.date || "";
+    return date.startsWith(year + "-") && date <= year + "-" + endMonthDay;
+  };
   const invoices = S.docs.filter(d => d.type === "invoice" && matches(d)).map(d => ({d, t:totals(d)}))
     .filter(({d,t}) => d.status === "sent" || d.status === "paid" || d.status === "overdue" || t.paid > 0);
   const sum = (records, value) => records.reduce((total, record) => total + value(record), 0);
@@ -619,14 +622,17 @@ function annualReport(year){
 }
 
 function renderReports(){
-  const currentYear = Number(todayStr().slice(0, 4));
+  const today = todayStr();
+  const currentYear = Number(today.slice(0, 4));
   const recordYears = [...S.docs, ...S.payments, ...S.expenses]
     .map(record => Number((record.date || "").slice(0, 4)))
     .filter(year => year >= 1900 && year <= 9999);
   const years = [...new Set([currentYear, currentYear - 1, ...recordYears])].sort((a,b) => b - a);
   const year = S.reportYear || currentYear;
-  const current = annualReport(year);
-  const previous = annualReport(year - 1);
+  const ytd = year === currentYear && S.reportPeriod !== "full";
+  const cutoff = ytd ? today.slice(5) : "12-31";
+  const current = annualReport(year, cutoff);
+  const previous = annualReport(year - 1, cutoff);
   const metrics = [
     ["Sales billed before HST", "sales"], ["HST billed", "tax"], ["Payments received", "received"],
     ["Recorded expenses", "expenses"], ["Still owed on those invoices", "outstanding"], ["Invoices counted", "count"]
@@ -640,15 +646,32 @@ function renderReports(){
       <h2>Year-to-year sales</h2>
       <label for="reportYear">Compare year</label>
       <select id="reportYear">${years.map(y => `<option value="${y}" ${y===year?"selected":""}>${y} vs ${y - 1}</option>`).join("")}</select>
+      ${year===currentYear?`<label for="reportPeriod">Comparison period</label>
+        <select id="reportPeriod"><option value="ytd" ${ytd?"selected":""}>Same period in both years</option><option value="full" ${ytd?"":"selected"}>Current year vs full prior year</option></select>`:""}
       <table aria-label="Year-to-year financial comparison in Canadian dollars">
         <thead><tr><th scope="col">CAD</th><th scope="col">${year}</th><th scope="col">${year - 1}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
       <p class="small">Sales use the invoice date and include sent invoices and invoices with recorded payments. Payments and expenses use their own dates. Outstanding balances reflect what is owed now on invoices from each year.</p>
-      ${year===currentYear?`<p class="small">${year} is year to date. ${year - 1} shows the full calendar year.</p>`:""}
+      ${year===currentYear?`<p class="small">${ytd?`Both years are shown through ${fmtDate(today).replace(/,? \d{4}$/, "")}.`:`${year} is in progress. ${year - 1} shows the full calendar year.`}</p>`:""}
+      <button class="report-link" id="exportReport" type="button">Download report CSV</button>
     </section>`;
   $("#reportBack").onclick = () => { S.view="list"; render(); };
   $("#reportYear").onchange = event => { S.reportYear = Number(event.target.value); renderReports(); $("#reportYear").focus(); };
+  const period = $("#reportPeriod");
+  if (period) period.onchange = event => { S.reportPeriod = event.target.value; renderReports(); $("#reportPeriod").focus(); };
+  $("#exportReport").onclick = () => {
+    const headings = ["Metric (CAD)", ytd ? year + " through " + cutoff : year, ytd ? (year - 1) + " through " + cutoff : year - 1];
+    const csv = [headings, ...metrics.map(([label,key]) => [
+      label, key === "count" ? current[key] : current[key].toFixed(2), key === "count" ? previous[key] : previous[key].toFixed(2)
+    ])].map(row => row.join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "shafa-sales-" + year + "-vs-" + (year - 1) + (ytd ? "-ytd" : "") + ".csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 }
 
 function renderMore(){
