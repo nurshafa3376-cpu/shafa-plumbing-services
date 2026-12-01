@@ -53,7 +53,18 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .docrow .amt{font-weight:bold;font-size:16px;white-space:nowrap}
 .badge{font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;color:#fff;display:inline-block;margin-top:4px}
 .b-open{background:#2E7D32}.b-closed{background:#607D8B}.b-draft{background:#8D9EAD}.b-sent{background:#1565C0}.b-paid{background:#2E7D32}.b-overdue{background:var(--red)}
-.fab{position:fixed;right:18px;bottom:24px;width:62px;height:62px;border-radius:50%;background:var(--red);color:#fff;font-size:34px;border:none;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:30;line-height:1}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:48px;padding:12px 18px;border-radius:24px;background:var(--red);color:#fff;font-size:16px;font-weight:bold;border:0;box-shadow:0 4px 12px rgba(0,0,0,.24);z-index:30;cursor:pointer}
+main{padding-bottom:92px}
+nav.tabs button{min-height:48px}
+.editor-actions{position:sticky;bottom:0;z-index:20;background:#fff;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.editor-actions .btn{margin:0}
+@media(max-width:520px){
+  nav.tabs{flex-wrap:wrap}
+  nav.tabs button{flex:1 0 33.333%}
+  main .itemrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  main .itemrow .d{grid-column:1 / -1}
+  main .itemrow .q,main .itemrow .r{width:100%;min-width:0}
+}
 nav.tabs{position:sticky;top:0;z-index:25;background:#fff;border-bottom:2px solid var(--line);display:flex;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 nav.tabs button{flex:1;background:#fff;border:none;border-bottom:4px solid var(--c,#999);padding:12px 2px 10px;font-size:13.5px;font-weight:bold;color:var(--c,#555)}
 nav.tabs button.on{background:var(--c,#01375B);color:#fff}
@@ -133,10 +144,11 @@ nav.tabs button.on{background:var(--c,#01375B);color:#fff}
     <button data-tab="estimates" style="--c:#0E7C7B">Estimates</button>
     <button data-tab="expenses" style="--c:#E65100">Expenses</button>
     <button data-tab="payments" style="--c:#2E7D32">Payments</button>
+    <button data-tab="clients" style="--c:#123653">Clients</button>
     <button data-tab="more" style="--c:#455A64">More</button>
   </nav>
   <main id="main"></main>
-  <button class="fab hidden" id="fab">+</button>
+  <button class="fab hidden" id="fab" type="button">New invoice</button>
 </div>
 
 <script type="module">
@@ -433,10 +445,11 @@ fab.onclick = () => {
 
 function render(){
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab===S.tab));
-  $("#hdrTitle").textContent = {invoices:"Invoices",estimates:"Estimates",expenses:"Expenses",payments:"Payments",more:"More"}[S.tab];
+  $("#hdrTitle").textContent = {invoices:"Invoices",estimates:"Estimates",expenses:"Expenses",payments:"Payments",clients:"Clients",more:"More"}[S.tab];
+  fab.textContent = {invoices:"+ New invoice",estimates:"+ New estimate",expenses:"+ New expense"}[S.tab] || "";
   fab.classList.toggle("hidden", !(S.view==="list" && ["invoices","estimates","expenses"].includes(S.tab)));
   if (S.view==="editor") return renderEditor();
-  if (S.view==="clients") return renderClients();
+  if (S.view==="clients" || (S.view==="list" && S.tab==="clients")) return renderClients();
   if (S.view==="client") return renderClientDetail();
   if (S.view==="owed") return renderOwed();
   if (S.view==="tankdue") return renderTankDue();
@@ -472,7 +485,7 @@ function renderDocList(type){
       h += `<div class="docrow"><div data-copen="${c.id}" style="flex:1;cursor:pointer"><div class="nm">${esc(c.name)}</div><div class="sub">${esc(c.phone||"")} ${esc(clientAddr(c))}</div></div></div>`;
     if (custMatches.length>10) h += `<div style="text-align:center;padding:8px"><span class="small">…and ${custMatches.length-10} more — search in More → Clients</span></div>`;
   }
-  if (!docs.length && !query) h += `<div class="card" style="text-align:center;padding:30px"><p>No ${type}s yet.</p><p class="small">Tap the red + button to make your first one.</p></div>`;
+  if (!docs.length && !query) h += `<div class="card" style="text-align:center;padding:30px"><p>No ${type}s yet.</p><p class="small">Use the New button to create one.</p></div>`;
   if (query && !docs.length) h += `<p class="card">No ${type}s match this search.</p>`;
   for (const y of years){
     const yd = docs.filter(d=>(d.date||"").slice(0,4)===y);
@@ -741,7 +754,7 @@ function renderEditor(){
   <div class="segtabs no-print">
     <button data-seg="edit" class="${S.editSeg==="edit"?"on":""}">Edit</button>
     <button data-seg="preview" class="${S.editSeg==="preview"?"on":""}">Preview</button>
-    <button data-seg="history" class="${S.editSeg==="history"?"on":""}">History</button>
+    <button data-seg="history" class="${S.editSeg==="history"?"on":""}">${isInv?"Payments":"History"}</button>
   </div>`;
   if (S.editSeg==="preview") h += previewHTML(E, t);
   else if (S.editSeg==="history") h += historyHTML(E, t);
@@ -791,7 +804,7 @@ function renderEditor(){
       <input type="file" id="fPhoto" accept="image/*" multiple>
       <p class="small" id="photoMsg">Photos are stored privately in your account and print with the document.</p>
     </div>
-    <button class="btn btn-red" id="saveBtn">Save ${isInv?"Invoice":"Estimate"}</button>
+    <div class="editor-actions no-print"><button class="btn btn-red" id="saveBtn">Save ${isInv?"Invoice":"Estimate"}</button></div>
     <div class="card"><h3>Customer view link</h3><div id="viewBox">${E.viewToken ? viewBoxInner(E) : '<span class="small">No view link yet — tap "Copy view link" below, or one is made automatically when you send this document.</span>'}</div></div>
     <div class="menu-list" style="margin-top:14px">
       ${!isInv?`<button id="mMakeInv">🧾 Make Invoice from this estimate</button>`:""}
@@ -1074,17 +1087,18 @@ function wireClientOpen(){
 }
 function renderClients(){
   const match = c => !S.clientSearch || clientMatches(c, S.clientSearch);
-  let h = `<button class="btn-ghost btn" style="width:auto;padding:9px 16px;margin:0 0 12px" id="backBtn">← Back</button>
+  let h = `${S.tab==="clients"?"":'<button class="btn-ghost btn" style="width:auto;padding:9px 16px;margin:0 0 12px" id="backBtn">← Back</button>'}
   <div class="searchrow"><input id="cq" placeholder="Search name, phone, email or address" value="${esc(S.clientSearch)}"></div>
-  <div class="card"><h3>Add a client</h3>
+  <details class="card"><summary><strong>Add a client</strong></summary>
   <label>Name</label><input id="cName"><label>Phone</label><input id="cPhone"><label>Email</label><input id="cEmail"><label>Address</label><input id="cAddr">
-  <button class="btn btn-navy" id="cAdd">Add Client</button></div>`;
+  <button class="btn btn-navy" id="cAdd">Add Client</button></details>`;
   const list = [...S.clients].filter(match).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
   if (!list.length) h += `<div class="card" style="text-align:center;padding:24px"><p>${S.clientSearch ? "No clients match your search." : "No clients yet."}</p></div>`;
   for (const c of list)
     h += `<div class="docrow"><div data-copen="${c.id}" style="flex:1;cursor:pointer"><div class="nm">${esc(c.name)}</div><div class="sub">${esc(c.phone||"")} ${esc(clientAddr(c))}</div></div><button class="del" style="width:42px;padding:9px 0;background:#FDECEC;border:1px solid #F3B8B8;border-radius:9px;color:#8B0000;font-weight:bold" data-cdel="${c.id}">✕</button></div>`;
   main.innerHTML = h;
-  $("#backBtn").onclick = () => { S.view="list"; render(); };
+  const back = $("#backBtn");
+  if (back) back.onclick = () => { S.view="list"; render(); };
   const cq = $("#cq"); if (cq) cq.oninput = e => { S.clientSearch = e.target.value; renderClients(); const nq=$("#cq"); nq.focus(); nq.setSelectionRange(nq.value.length,nq.value.length); };
   $("#cAdd").onclick = async () => { const n = $("#cName").value.trim(); if (!n) return alert("Enter a name."); await addDoc(collection(db,"clients"), {name:n, phone:$("#cPhone").value, email:$("#cEmail").value, address:$("#cAddr").value}); };
   wireClientOpen();
