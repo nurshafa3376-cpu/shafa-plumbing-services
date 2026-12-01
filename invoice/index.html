@@ -93,6 +93,7 @@ nav.tabs button.on{background:var(--c,#01375B);color:#fff}
 }
 .print-only{display:none}
 </style>
+<link rel="stylesheet" href="/invoice/document.css">
 </head>
 <body>
 
@@ -938,7 +939,7 @@ function bindEditor(E0, t0){
 function previewHTML(d, t){
   const st = S.settings;
   const termsLine = d.type==="estimate" ? "This estimate is valid until "+fmtDate(d.dueDate)+"." : d.terms==="receipt" ? "Payment due on receipt." : d.terms==="48h" ? "Payment due within 48 hours." : "Payment due within "+d.terms+" days.";
-  return `<div class="no-print" style="margin-bottom:12px"><button class="btn btn-red" id="printBtn">🖨 Print / Save PDF</button>
+  return `<div class="no-print" style="margin-bottom:12px"><button class="btn btn-red" id="printBtn">Print / Save PDF</button>
   <div style="display:flex;gap:8px;margin-top:8px">
     <button class="btn btn-navy" id="pWa" style="margin-top:0">🟢 WhatsApp</button>
     <button class="btn btn-navy" id="pSms" style="margin-top:0">💬 Text</button>
@@ -948,14 +949,14 @@ function previewHTML(d, t){
     <div class="dhead"><img src="/assets/logo.png" alt=""><div>
       <div style="font-weight:bold;color:var(--navy)">${esc(st.bizName)}</div>
       <div class="small">${esc(st.bizAddr)}<br>${esc(st.bizPhone)} · ${esc(st.bizEmail)}<br>${esc(st.bizWeb)} · ${esc(st.bizLicence)}</div>
-    </div><div style="margin-left:auto;text-align:right"><h2>${d.type}</h2><div class="small">${esc(d.number)}<br>${fmtDate(d.date)}<br>${d.type==="estimate" ? "Valid until: " : "Due: "}${fmtDate(d.dueDate)}</div></div></div>
-    <p style="margin:14px 0 0"><strong>To:</strong> ${esc(d.clientName||"")}${d.clientAddr? "<br><span class='small'>"+esc(d.clientAddr)+"</span>":""}${d.clientPhone? "<br><span class='small'>"+esc(d.clientPhone)+"</span>":""}${d.clientEmail? "<br><span class='small'>"+esc(d.clientEmail)+"</span>":""}</p>
-    <table><tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>
-    ${(d.items||[]).filter(i=>i.desc||i.rate).map(i=>`<tr><td>${esc(i.desc)}</td><td class="r">${i.qty}</td><td class="r">${money(i.rate)}</td><td class="r">${money((+i.qty||0)*(+i.rate||0))}</td></tr>`).join("")}
-    </table>
+    </div><div class="document-meta"><h2>${d.type}</h2><div class="small">${esc(d.number)}<br>${fmtDate(d.date)}<br>${d.type==="estimate" ? "Valid until: " : "Due: "}${fmtDate(d.dueDate)}</div></div></div>
+    <p class="document-recipient"><strong>Bill to</strong><br> ${esc(d.clientName||"")}${d.clientAddr? "<br><span class='small'>"+esc(d.clientAddr)+"</span>":""}${d.clientPhone? "<br><span class='small'>"+esc(d.clientPhone)+"</span>":""}${d.clientEmail? "<br><span class='small'>"+esc(d.clientEmail)+"</span>":""}</p>
+    <table aria-label="Invoice or estimate line items"><thead><tr><th scope="col">Description</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Rate</th><th scope="col" class="r">Amount</th></tr></thead><tbody>
+    ${(d.items||[]).filter(i=>i.desc||i.rate).map(i=>`<tr><td>${esc(i.desc)}</td><td class="r">${esc(i.qty)}</td><td class="r">${money(i.rate)}</td><td class="r">${money((+i.qty||0)*(+i.rate||0))}</td></tr>`).join("")}
+    </tbody></table>
     <div style="max-width:300px;margin-left:auto">${totalsHTML(t)}</div>
     ${d.deposit&&d.deposit.enabled?`<p><strong>Deposit requested: ${money(d.deposit.value)}</strong></p>`:""}
-    <p><strong>${termsLine}</strong><br>${esc(st.payLine)}</p>
+    <p class="document-payment"><strong>${esc(termsLine)}</strong><br>${esc(st.payLine)}</p>
     ${d.notes?`<p><strong>Notes:</strong> ${esc(d.notes)}</p>`:""}
     ${(d.photos&&d.photos.length)?`<div style="margin-top:12px"><strong>Job photos:</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${d.photos.map(p=>`<img src="${esc(p.url)}" style="width:31%;border:1px solid var(--line);border-radius:6px">`).join("")}</div></div>`:""}
     ${d.sigLine?`<div style="margin-top:26px;display:flex;gap:30px"><div style="flex:1;border-top:1px solid #333;padding-top:5px" class="small">Client signature</div><div style="flex:1;border-top:1px solid #333;padding-top:5px" class="small">Date</div></div>`:""}

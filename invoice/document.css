@@ -1,0 +1,125 @@
+.docpage {
+  --document-navy: #123653;
+  --document-line: #d7e3ed;
+  border-top: 4px solid #f59e0b;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.docpage .dhead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+  align-items: start;
+  border-bottom: 1px solid var(--document-line);
+}
+
+.docpage .dhead img {
+  width: clamp(48px, 9vw, 82px);
+  height: auto;
+}
+
+.docpage h2 {
+  color: var(--document-navy);
+}
+
+.document-meta {
+  text-align: right;
+}
+
+.document-recipient,
+.document-payment {
+  background: #f1f6fa;
+  border-radius: 8px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.docpage th {
+  background: var(--document-navy);
+}
+
+.docpage td {
+  vertical-align: top;
+}
+
+.docpage .r {
+  white-space: nowrap;
+}
+
+.docpage .totrow.due {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-left: 3px solid #f59e0b;
+  background: #edf4fa;
+  color: var(--document-navy);
+}
+
+.document-actions {
+  display: flex;
+  justify-content: end;
+  margin-bottom: 12px;
+}
+
+.document-actions button {
+  border: 0;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+@media screen and (max-width: 500px) {
+  .docpage {
+    padding: 16px 12px;
+  }
+
+  .docpage .dhead {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .document-meta {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .docpage td,
+  .docpage th {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+}
+
+@media print {
+  @page { size: letter; margin: 12mm; }
+
+  body { background: #fff; }
+
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  .docpage {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .document-actions,
+  .docpage .callbtn {
+    display: none;
+  }
+
+  .docpage thead { display: table-header-group; }
+
+  .docpage tr,
+  .docpage .dhead,
+  .docpage .totbox,
+  .document-recipient,
+  .document-payment {
+    break-inside: avoid;
+  }
+
+  .docpage th {
+    background: #fff;
+    color: #123653;
+    border-bottom: 1px solid #123653;
+  }
+}
