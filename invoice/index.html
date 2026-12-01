@@ -41,6 +41,11 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .summary .lbl{font-size:12px;color:var(--mut);font-weight:bold;text-transform:uppercase;letter-spacing:.4px}
 .searchrow{display:flex;gap:8px;margin-bottom:12px}
 .searchrow input{flex:1}
+.customer-results{display:grid;gap:6px}
+.customer-results button{display:grid;gap:3px;min-height:48px;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#f1f6fa;color:#123653;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.customer-results span{font-size:13px}
+.customer-results button:focus-visible{outline:2px solid #123653;outline-offset:2px}
+#customerSearchStatus:empty{display:none}
 .yearhead{font-weight:bold;color:var(--navy);margin:18px 0 6px;display:flex;justify-content:space-between}
 .docrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .docrow .nm{font-weight:bold;font-size:16px}
@@ -756,7 +761,8 @@ function renderEditor(){
     <div class="card"><h3>Client</h3>
       <label for="fClientSearch">Find an existing customer</label>
       <input type="search" id="fClientSearch" placeholder="Search by name, phone or email" autocomplete="off">
-      <label for="fClientPick">Choose a customer</label><select id="fClientPick"></select>
+      <p id="customerSearchStatus" class="small" role="status"></p>
+      <div id="customerResults" class="customer-results"></div>
       <label>Name</label><input id="fClientName" value="${esc(E.clientName||"")}" placeholder="Customer name">
       <label>Phone</label><input id="fClientPhone" value="${esc(E.clientPhone||"")}" placeholder="Phone">
       <label>Email</label><input id="fClientEmail" value="${esc(E.clientEmail||"")}" placeholder="Email">
@@ -873,29 +879,42 @@ function bindEditor(E0, t0){
   set("#fClientEmail", el => { E.clientEmail = el.value; });
   set("#fClientAddr", el => { E.clientAddr = el.value; });
   const customers = invoiceCustomers(S.clients, S.docs);
-  const picker = $("#fClientPick");
   const search = $("#fClientSearch");
-  const fillPicker = () => {
+  const results = $("#customerResults");
+  const status = $("#customerSearchStatus");
+  search.oninput = () => {
+    results.replaceChildren();
     const query = search.value.trim();
-    const matches = customers.filter(c => !query || clientMatches(c, query));
-    picker.replaceChildren(new Option(matches.length ? "Choose a customer or enter details below" : "No customers found", ""));
-    for (const c of matches) {
-      const detail = c.address || c.phone || c.email;
-      const label = [c.name, detail, c.id ? "" : "Previous document"].filter(Boolean).join(" · ");
-      picker.add(new Option(label, c.key, false, Boolean(c.id && E.clientId === c.id)));
+    if (!query) {
+      status.textContent = "";
+      return;
+    }
+    const matches = customers.filter(c => clientMatches(c, query));
+    status.textContent = matches.length
+      ? (matches.length > 8 ? "Showing 8 matches. Type more to narrow the list." : "Tap a customer to fill in their details.")
+      : "No matches. Try another spelling or enter the details below.";
+    for (const c of matches.slice(0, 8)) {
+      const button = document.createElement("button");
+      const name = document.createElement("strong");
+      const detail = document.createElement("span");
+      button.type = "button";
+      name.textContent = c.name;
+      detail.textContent = [c.address, c.phone || c.email, c.id ? "" : "Previous invoice or estimate"].filter(Boolean).join(" · ");
+      button.append(name, detail);
+      button.onclick = () => {
+        E.clientId = c.id || "";
+        E.clientName = $("#fClientName").value = c.name;
+        E.clientPhone = $("#fClientPhone").value = c.phone || "";
+        E.clientEmail = $("#fClientEmail").value = c.email || "";
+        E.clientAddr = $("#fClientAddr").value = c.address;
+        search.value = "";
+        results.replaceChildren();
+        status.textContent = "Selected " + c.name;
+        $("#fClientName").focus();
+      };
+      results.append(button);
     }
   };
-  search.oninput = fillPicker;
-  picker.onchange = () => {
-    const c = customers.find(x => x.key === picker.value);
-    if (!c) return;
-    E.clientId = c.id || "";
-    E.clientName = $("#fClientName").value = c.name;
-    E.clientPhone = $("#fClientPhone").value = c.phone || "";
-    E.clientEmail = $("#fClientEmail").value = c.email || "";
-    E.clientAddr = $("#fClientAddr").value = c.address;
-  };
-  fillPicker();
   set("#fDisc", el => { E.discount = {type:"amt", value:+el.value||0}; const p=$("#fDiscPct"); if(p) p.value=0; refreshTotals(); });
   set("#fDiscPct", el => { E.discount = {type:"pct", value:+el.value||0}; const a=$("#fDisc"); if(a) a.value=0; refreshTotals(); });
   set("#fTaxOn", el => { E.taxOff = !el.checked; refreshTotals(); });
