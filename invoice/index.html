@@ -40,7 +40,17 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .summary .big{font-size:22px;font-weight:bold;color:var(--red)}
 .summary .lbl{font-size:12px;color:var(--mut);font-weight:bold;text-transform:uppercase;letter-spacing:.4px}
 .searchrow{display:flex;gap:8px;margin-bottom:12px}
-.searchrow input{flex:1}
+.searchrow input{flex:1;min-width:0}
+.report-link{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);font:inherit;font-weight:bold;padding:8px 12px;cursor:pointer}
+.report-card{margin-top:12px}
+.report-card h2{margin:0;color:var(--navy);font-size:22px}
+.report-card table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.report-card th,.report-card td{padding:10px 5px;border-bottom:1px solid var(--line);text-align:right}
+.report-card tbody th,.report-card thead th:first-child{text-align:left}
+.report-card td{white-space:nowrap}
+.next-step{display:flex;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid #f59e0b}
+.next-step p{margin:4px 0 0}
+.next-step button{flex-shrink:0}
 .customer-results{display:grid;gap:6px}
 .customer-results button{display:grid;gap:3px;min-height:48px;padding:10px 12px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#f1f6fa;color:#123653;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .customer-results span{font-size:13px}
@@ -254,9 +264,9 @@ async function loadAll(){
   if (itemsSnap.empty) { for (const it of SEED_ITEMS) await addDoc(collection(db,"items"), it); }
   onSnapshot(collection(db,"clients"), sn => { S.clients = sn.docs.map(d=>({id:d.id,...d.data()})); if(!$("#appView").classList.contains("hidden")) render(); });
   onSnapshot(collection(db,"items"), sn => { S.items = sn.docs.map(d=>({id:d.id,...d.data()})); });
-  onSnapshot(collection(db,"documents"), sn => { S.docs = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="list") render(); });
-  onSnapshot(collection(db,"expenses"), sn => { S.expenses = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="list"&&(S.tab==="expenses")) render(); });
-  onSnapshot(collection(db,"payments"), sn => { S.payments = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="list"&&(S.tab==="payments")) render(); });
+  onSnapshot(collection(db,"documents"), sn => { S.docs = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="list" || S.view==="reports") render(); });
+  onSnapshot(collection(db,"expenses"), sn => { S.expenses = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="reports" || (S.view==="list" && S.tab==="expenses")) render(); });
+  onSnapshot(collection(db,"payments"), sn => { S.payments = sn.docs.map(d=>({id:d.id,...d.data()})); if(S.view==="reports" || (S.view==="list" && S.tab==="payments")) render(); });
   onSnapshot(collection(db,"publicViews"), sn => { S.views = {}; sn.docs.forEach(d=>{ S.views[d.id]=d.data(); }); const vb = $("#viewBox"); if (vb && typeof E !== "undefined" && E) vb.innerHTML = viewBoxInner(E); if (S.view==="list") render(); });
 }
 
@@ -448,6 +458,7 @@ function render(){
   $("#hdrTitle").textContent = {invoices:"Invoices",estimates:"Estimates",expenses:"Expenses",payments:"Payments",clients:"Clients",more:"More"}[S.tab];
   fab.textContent = {invoices:"+ New invoice",estimates:"+ New estimate",expenses:"+ New expense"}[S.tab] || "";
   fab.classList.toggle("hidden", !(S.view==="list" && ["invoices","estimates","expenses"].includes(S.tab)));
+  if (S.view==="reports") return renderReports();
   if (S.view==="editor") return renderEditor();
   if (S.view==="clients" || (S.view==="list" && S.tab==="clients")) return renderClients();
   if (S.view==="client") return renderClientDetail();
@@ -478,7 +489,7 @@ function renderDocList(type){
   let h = type==="invoice"
     ? `<div class="summary" id="owedCard" style="cursor:pointer"><div><div class="lbl">Owed to you</div><div class="big">${money(owed)}</div><div class="small" style="margin-top:3px">${overdueN} overdue · tap to see who owes you →</div></div><div style="text-align:right"><div class="lbl">${yr} total</div><div style="font-weight:bold">${money(yrTotal)}</div></div></div>`
     : `<div class="summary"><div><div class="lbl">Open estimates</div><div class="big">${money(owed)}</div></div><div style="text-align:right"><div class="lbl">${yr} total</div><div style="font-weight:bold">${money(yrTotal)}</div></div></div>`;
-  h += `<div class="searchrow"><input id="q" placeholder="Search name, phone or number" value="${esc(S.search)}"></div>`;
+  h += `<div class="searchrow"><input id="q" placeholder="Search name, phone or number" value="${esc(S.search)}"><button type="button" class="report-link" id="openReports">Reports</button></div>`;
   if (custMatches.length){
     h += `<div class="yearhead"><span>Customers</span><span></span></div>`;
     for (const c of custMatches.slice(0,10))
@@ -496,6 +507,7 @@ function renderDocList(type){
     }
   }
   main.innerHTML = h;
+  $("#openReports").onclick = () => { S.view="reports"; render(); };
   $("#q").oninput = e => { S.search = e.target.value; renderDocList(type); const q=$("#q"); q.focus(); q.setSelectionRange(q.value.length,q.value.length); };
   main.querySelectorAll("[data-open]").forEach(el => el.onclick = () => { S.editId = el.dataset.open; S.view="editor"; S.editSeg="edit"; render(); });
   const oc = $("#owedCard"); if (oc) oc.onclick = () => { S.view="owed"; render(); };
@@ -591,8 +603,57 @@ function renderPayments(){
   main.innerHTML = h;
 }
 
+function annualReport(year){
+  const matches = entry => (entry.date || "").startsWith(year + "-");
+  const invoices = S.docs.filter(d => d.type === "invoice" && matches(d)).map(d => ({d, t:totals(d)}))
+    .filter(({d,t}) => d.status === "sent" || d.status === "paid" || d.status === "overdue" || t.paid > 0);
+  const sum = (records, value) => records.reduce((total, record) => total + value(record), 0);
+  return {
+    sales:sum(invoices, ({t}) => t.total - t.tax),
+    tax:sum(invoices, ({t}) => t.tax),
+    received:sum(S.payments.filter(matches), payment => +payment.amount || 0),
+    expenses:sum(S.expenses.filter(matches), expense => +expense.amount || 0),
+    outstanding:sum(invoices, ({t}) => t.balance),
+    count:invoices.length
+  };
+}
+
+function renderReports(){
+  const currentYear = Number(todayStr().slice(0, 4));
+  const recordYears = [...S.docs, ...S.payments, ...S.expenses]
+    .map(record => Number((record.date || "").slice(0, 4)))
+    .filter(year => year >= 1900 && year <= 9999);
+  const years = [...new Set([currentYear, currentYear - 1, ...recordYears])].sort((a,b) => b - a);
+  const year = S.reportYear || currentYear;
+  const current = annualReport(year);
+  const previous = annualReport(year - 1);
+  const metrics = [
+    ["Sales billed before HST", "sales"], ["HST billed", "tax"], ["Payments received", "received"],
+    ["Recorded expenses", "expenses"], ["Still owed on those invoices", "outstanding"], ["Invoices counted", "count"]
+  ];
+  const rows = metrics.map(([label,key]) => {
+    const format = key === "count" ? String : money;
+    return `<tr><th scope="row">${label}</th><td>${format(current[key])}</td><td>${format(previous[key])}</td></tr>`;
+  }).join("");
+  main.innerHTML = `<button class="report-link" id="reportBack" type="button">Back</button>
+    <section class="card report-card">
+      <h2>Year-to-year sales</h2>
+      <label for="reportYear">Compare year</label>
+      <select id="reportYear">${years.map(y => `<option value="${y}" ${y===year?"selected":""}>${y} vs ${y - 1}</option>`).join("")}</select>
+      <table aria-label="Year-to-year financial comparison in Canadian dollars">
+        <thead><tr><th scope="col">CAD</th><th scope="col">${year}</th><th scope="col">${year - 1}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p class="small">Sales use the invoice date and include sent invoices and invoices with recorded payments. Payments and expenses use their own dates. Outstanding balances reflect what is owed now on invoices from each year.</p>
+      ${year===currentYear?`<p class="small">${year} is year to date. ${year - 1} shows the full calendar year.</p>`:""}
+    </section>`;
+  $("#reportBack").onclick = () => { S.view="list"; render(); };
+  $("#reportYear").onchange = event => { S.reportYear = Number(event.target.value); renderReports(); $("#reportYear").focus(); };
+}
+
 function renderMore(){
   main.innerHTML = `<div class="menu-list">
+    <button data-m="reports">Sales &amp; expenses reports</button>
     <button data-m="clients">👤 Clients</button>
     <button data-m="items">🧰 My services & prices</button>
     <button data-m="settings">⚙️ Business info & guarantee text</button>
@@ -608,6 +669,7 @@ function renderMore(){
   </div>`;
   main.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {
     const m = b.dataset.m;
+    if (m==="reports"){ S.view="reports"; render(); }
     if (m==="clients"){ S.view="clients"; render(); }
     if (m==="items"){ S.view="items"; render(); }
     if (m==="tankdue"){ S.view="tankdue"; render(); }
@@ -759,7 +821,7 @@ function renderEditor(){
   if (S.editSeg==="preview") h += previewHTML(E, t);
   else if (S.editSeg==="history") h += historyHTML(E, t);
   else {
-    h += `<div class="card"><h3>${isInv?"Invoice":"Estimate"} ${esc(E.number)}</h3>
+    h += `<div class="card next-step no-print"><div><strong>Next step</strong><p id="nextStepText" class="small"></p></div><button class="report-link" id="nextStepButton" type="button"></button></div><div class="card"><h3>${isInv?"Invoice":"Estimate"} ${esc(E.number)}</h3>
       <div class="rowflex"><div><label>Date</label><input type="date" id="fDate" value="${E.date||""}"></div>
       ${isInv?`<div><label>Payment terms</label><select id="fTerms">
         ${[["receipt","Due on receipt"],["48h","48 hours"],["7","7 days"],["14","14 days"],["30","30 days"]].map(([v,l])=>`<option value="${v}" ${E.terms===v?"selected":""}>${l}</option>`).join("")}
@@ -855,7 +917,20 @@ function drawItemRows(){
   wrap.querySelectorAll("input").forEach(inp => { inp.oninput = () => { const ix=+inp.dataset.ix, f=inp.dataset.f; E.items[ix][f] = f==="desc"? inp.value : (+inp.value||0); refreshTotals(); if (f==="desc") showSug(inp); }; if (inp.dataset.f==="desc") inp.onfocus = () => showSug(inp); });
   wrap.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { E.items.splice(+b.dataset.del,1); if(!E.items.length) E.items=[{desc:"",qty:1,rate:0}]; drawItemRows(); refreshTotals(); });
 }
-function refreshTotals(){ const tb = $("#totalsBox"); if (tb) tb.innerHTML = totalsHTML(totals({...E, id:S.editId})); }
+function refreshTotals(){
+  const tb = $("#totalsBox");
+  if (tb) tb.innerHTML = totalsHTML(totals({...E, id:S.editId}));
+  const button = $("#nextStepButton");
+  if (!button) return;
+  const [text,label,action] = !String(E.clientName || "").trim()
+    ? ["Choose a previous customer or enter their name.", "Find customer", () => $("#fClientSearch").focus()]
+    : !E.items.some(item => String(item.desc || "").trim())
+    ? ["Add a description for the work.", "Add work", () => main.querySelector("#itemRows .d")?.focus()]
+    : ["Review the document before sharing.", "Preview", () => main.querySelector('[data-seg="preview"]').click()];
+  $("#nextStepText").textContent = text;
+  button.textContent = label;
+  button.onclick = action;
+}
 function drawPhotos(){
   const row = $("#photoRow"); if (!row) return;
   row.innerHTML = (E.photos||[]).map((p,ix)=>`<div style="position:relative"><img src="${esc(p.url)}" style="width:92px;height:92px;object-fit:cover;border-radius:9px;border:1px solid var(--line)"><button data-pdel="${ix}" style="position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;background:#C8102E;color:#fff;border:none;font-weight:bold">✕</button></div>`).join("") || '<span class="small">No photos yet.</span>';
@@ -887,7 +962,7 @@ function bindEditor(E0, t0){
   set("#fTerms", el => { E.terms = el.value; const map = {receipt:0,"48h":2,"7":7,"14":14,"30":30}; E.dueDate = addDays(E.date||todayStr(), map[el.value]??2); $("#fDue").value = E.dueDate; });
   set("#fDue", el => { E.dueDate = el.value; });
   set("#fStatus", el => { E.status = el.value; });
-  set("#fClientName", el => { E.clientName = el.value; E.clientId=""; });
+  set("#fClientName", el => { E.clientName = el.value; E.clientId=""; refreshTotals(); });
   set("#fClientPhone", el => { E.clientPhone = el.value; });
   set("#fClientEmail", el => { E.clientEmail = el.value; });
   set("#fClientAddr", el => { E.clientAddr = el.value; });
@@ -923,6 +998,7 @@ function bindEditor(E0, t0){
         search.value = "";
         results.replaceChildren();
         status.textContent = "Selected " + c.name;
+        refreshTotals();
         $("#fClientName").focus();
       };
       results.append(button);
