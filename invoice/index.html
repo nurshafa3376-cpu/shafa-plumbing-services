@@ -449,7 +449,10 @@ function renderDocList(type){
   const overdueN = type==="invoice" ? docs.filter(d=>docStatus(d)==="Overdue").length : 0;
   const yr = new Date().getFullYear();
   const yrTotal = docs.filter(d=>(d.date||"").startsWith(yr)).reduce((a,d)=>a+totals(d).total,0);
-  if (S.search) { const q = S.search.toLowerCase(); const qd = S.search.replace(/\D/g,""); docs = docs.filter(d => (d.clientName||"").toLowerCase().includes(q) || (d.number||"").toLowerCase().includes(q) || (qd.length>=3 && (d.clientPhone||"").replace(/\D/g,"").includes(qd))); }
+  const query = S.search.trim();
+  if (query) docs = docs.filter(d =>
+    clientMatches({name:d.clientName, phone:d.clientPhone, email:d.clientEmail, address:d.clientAddr}, query)
+    || normalizeSearch(d.number).includes(normalizeSearch(query)));
   docs.sort((a,b)=> (b.date||"").localeCompare(a.date||"") || (b.number||"").localeCompare(a.number||""));
   if (type==="invoice") docs.sort((a,b)=> (docStatus(a)==="Overdue"?0:1) - (docStatus(b)==="Overdue"?0:1) || (b.date||"").localeCompare(a.date||""));
   const custMatches = S.search ? S.clients.filter(c => clientMatches(c, S.search)).sort((a,b)=>(a.name||"").localeCompare(b.name||"")) : [];
@@ -464,7 +467,8 @@ function renderDocList(type){
       h += `<div class="docrow"><div data-copen="${c.id}" style="flex:1;cursor:pointer"><div class="nm">${esc(c.name)}</div><div class="sub">${esc(c.phone||"")} ${esc(clientAddr(c))}</div></div></div>`;
     if (custMatches.length>10) h += `<div style="text-align:center;padding:8px"><span class="small">…and ${custMatches.length-10} more — search in More → Clients</span></div>`;
   }
-  if (!docs.length) h += `<div class="card" style="text-align:center;padding:30px"><p>No ${type}s yet.</p><p class="small">Tap the red + button to make your first one.</p></div>`;
+  if (!docs.length && !query) h += `<div class="card" style="text-align:center;padding:30px"><p>No ${type}s yet.</p><p class="small">Tap the red + button to make your first one.</p></div>`;
+  if (query && !docs.length) h += `<p class="card">No ${type}s match this search.</p>`;
   for (const y of years){
     const yd = docs.filter(d=>(d.date||"").slice(0,4)===y);
     h += `<div class="yearhead"><span>${y}</span><span>${money(yd.reduce((a,d)=>a+totals(d).total,0))}</span></div>`;
@@ -750,7 +754,9 @@ function renderEditor(){
       </select>
     </div>
     <div class="card"><h3>Client</h3>
-      <label>Pick a saved client</label><select id="fClientPick"><option value="">— Type new below —</option>${S.clients.map(c=>`<option value="${c.id}" ${E.clientId===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+      <label for="fClientSearch">Find an existing customer</label>
+      <input type="search" id="fClientSearch" placeholder="Search by name, phone or email" autocomplete="off">
+      <label for="fClientPick">Choose a customer</label><select id="fClientPick"></select>
       <label>Name</label><input id="fClientName" value="${esc(E.clientName||"")}" placeholder="Customer name">
       <label>Phone</label><input id="fClientPhone" value="${esc(E.clientPhone||"")}" placeholder="Phone">
       <label>Email</label><input id="fClientEmail" value="${esc(E.clientEmail||"")}" placeholder="Email">
@@ -866,7 +872,30 @@ function bindEditor(E0, t0){
   set("#fClientPhone", el => { E.clientPhone = el.value; });
   set("#fClientEmail", el => { E.clientEmail = el.value; });
   set("#fClientAddr", el => { E.clientAddr = el.value; });
-  set("#fClientPick", el => { const c = S.clients.find(x=>x.id===el.value); if (c){ E.clientId=c.id; E.clientName=c.name||""; E.clientPhone=c.phone||""; E.clientEmail=c.email||""; E.clientAddr=c.address||""; $("#fClientName").value=E.clientName; $("#fClientPhone").value=E.clientPhone; $("#fClientEmail").value=E.clientEmail; $("#fClientAddr").value=E.clientAddr; } });
+  const customers = invoiceCustomers(S.clients, S.docs);
+  const picker = $("#fClientPick");
+  const search = $("#fClientSearch");
+  const fillPicker = () => {
+    const query = search.value.trim();
+    const matches = customers.filter(c => !query || clientMatches(c, query));
+    picker.replaceChildren(new Option(matches.length ? "Choose a customer or enter details below" : "No customers found", ""));
+    for (const c of matches) {
+      const detail = c.address || c.phone || c.email;
+      const label = [c.name, detail, c.id ? "" : "Previous document"].filter(Boolean).join(" · ");
+      picker.add(new Option(label, c.key, false, Boolean(c.id && E.clientId === c.id)));
+    }
+  };
+  search.oninput = fillPicker;
+  picker.onchange = () => {
+    const c = customers.find(x => x.key === picker.value);
+    if (!c) return;
+    E.clientId = c.id || "";
+    E.clientName = $("#fClientName").value = c.name;
+    E.clientPhone = $("#fClientPhone").value = c.phone || "";
+    E.clientEmail = $("#fClientEmail").value = c.email || "";
+    E.clientAddr = $("#fClientAddr").value = c.address;
+  };
+  fillPicker();
   set("#fDisc", el => { E.discount = {type:"amt", value:+el.value||0}; const p=$("#fDiscPct"); if(p) p.value=0; refreshTotals(); });
   set("#fDiscPct", el => { E.discount = {type:"pct", value:+el.value||0}; const a=$("#fDisc"); if(a) a.value=0; refreshTotals(); });
   set("#fTaxOn", el => { E.taxOff = !el.checked; refreshTotals(); });
@@ -993,10 +1022,33 @@ function bindHistory(d){
 
 /* ---------- CLIENTS / ITEMS / SETTINGS / EXPENSES ---------- */
 function clientAddr(c){ return c.address || c.addr || ""; }
+function normalizeSearch(value){
+  return String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim().replace(/\s+/g, " ");
+}
 function clientMatches(c, query){
-  const q = (query||"").toLowerCase(), qd = (query||"").replace(/\D/g,"");
+  const q = normalizeSearch(query);
+  const digits = String(query || "").replace(/\D/g, "");
   if (!q) return false;
-  return (c.name||"").toLowerCase().includes(q) || (c.email||"").toLowerCase().includes(q) || (c.address||"").toLowerCase().includes(q) || (c.addr||"").toLowerCase().includes(q) || (qd.length>=3 && (c.phone||"").replace(/\D/g,"").includes(qd));
+  const name = normalizeSearch(c.name);
+  return q.split(" ").every(word => name.includes(word))
+    || [c.email, clientAddr(c)].some(value => normalizeSearch(value).includes(q))
+    || (digits.length >= 3 && /^[\d\s()+.-]+$/.test(query) && String(c.phone || "").replace(/\D/g, "").includes(digits));
+}
+function invoiceCustomers(clients, docs){
+  const saved = clients.filter(c => normalizeSearch(c.name)).map(c => ({...c, address:clientAddr(c), key:"client:" + c.id}));
+  const knownIds = new Set(saved.map(c => c.id));
+  const signature = c => JSON.stringify([normalizeSearch(c.name), String(c.phone || "").replace(/\D/g, ""), normalizeSearch(c.email), normalizeSearch(c.address)]);
+  const known = new Set(saved.map(signature));
+  const customers = [...saved];
+  for (const d of [...docs].sort((a,b) => (b.date || "").localeCompare(a.date || ""))){
+    if (!normalizeSearch(d.clientName) || knownIds.has(d.clientId)) continue;
+    const c = {key:"document:" + d.id, name:d.clientName, phone:d.clientPhone, email:d.clientEmail, address:d.clientAddr || ""};
+    const identity = signature(c);
+    if (known.has(identity)) continue;
+    known.add(identity);
+    customers.push(c);
+  }
+  return customers.sort((a,b) => a.name.localeCompare(b.name, "en-CA", {sensitivity:"base"}));
 }
 function wireClientOpen(){
   main.querySelectorAll("[data-copen]").forEach(el => el.onclick = () => { S.clientId = el.dataset.copen; S.view="client"; render(); });
