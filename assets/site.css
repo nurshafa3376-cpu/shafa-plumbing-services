@@ -280,3 +280,42 @@ header.shafa-top {
   .shafa-resource-links { display: grid; justify-content: start; gap: .55rem; }
   .shafa-resource-links > div + div { border-left: 0; padding-left: 0; }
 }
+
+/* Home service areas: Toronto first, secondary districts, then remaining coverage. */
+.home-local .home-local-toronto { border: 2px solid #f59e0b; gap: 1rem; }
+.home-local .home-local-label {
+  margin: 0 0 .25rem; color: var(--ink-soft, #36566e); font-size: .8rem;
+  font-weight: 800; letter-spacing: .035em; text-transform: uppercase;
+}
+.home-local .home-local-toronto h3 a { color: inherit; }
+.home-local .home-local-zones, .home-local .home-local-districts ul {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0; margin: .65rem 0 0; gap: .75rem; list-style: none;
+}
+.home-local .home-local-zones li, .home-local .home-local-districts li { display: block; min-width: 0; }
+.home-local .home-local-zones a, .home-local .home-local-districts a {
+  display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: .85rem 1rem;
+  color: var(--ink, #102d46); border: 1px solid var(--line, #dbe5ee); border-radius: .65rem;
+  background: var(--bg-soft, #edf4f9); text-decoration: none; line-height: 1.35;
+}
+.home-local .home-local-zones a:hover strong, .home-local .home-local-districts a:hover strong { text-decoration: underline; }
+.home-local .home-local-zones a span, .home-local .home-local-districts a span { font-size: .9rem; color: var(--ink-soft, #36566e); }
+.home-local .home-local-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-local .home-local-districts, .home-local .home-local-other { margin-top: 1.35rem; }
+.home-local .home-local-chips {
+  display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; margin: .55rem 0 0; padding: 0;
+}
+.home-local .home-local-chips a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .75rem;
+  border: 1px solid var(--line, #dbe5ee); border-radius: 999px; color: inherit;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.home-local .home-local-other p { margin-top: .5rem; }
+.home-local [id] { scroll-margin-top: 92px; }
+@media (max-width: 670px) {
+  .home-local .home-local-zones, .home-local .home-local-districts ul { grid-template-columns: 1fr; }
+}
+
+.toronto-more { margin-top: .75rem; }
+.toronto-more summary { padding-block: .4rem; cursor: pointer; font-weight: 750; }
+.toronto-more li { margin-bottom: .4rem; }
