@@ -197,3 +197,21 @@ summary:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+.shafa-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1rem;
+  row-gap: .35rem;
+  max-width: 72rem;
+  padding: .9rem 1rem;
+  margin: .55rem auto 0;
+  border-top: 1px solid currentColor;
+  font-size: .875rem;
+}
+.shafa-resource-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
