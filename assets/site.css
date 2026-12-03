@@ -335,3 +335,37 @@ header.shafa-top {
 .shafa-visit-steps { padding-left: 1.3rem; margin: .55rem 0 .8rem; }
 .shafa-visit-steps li { padding-left: .2rem; margin: .35rem 0; }
 @media (max-width: 590px) { .shafa-route-grid { grid-template-columns: 1fr; } }
+
+
+/* Focus the first phone screen on urgent calls and scheduled bookings. */
+.shafa-phone-proof, .shafa-phone-wa, .shafa-mobile-emergency { display: none; }
+@media (max-width: 900px) {
+  .shafa-phone-focus .wa-float { display: none; }
+  .shafa-phone-focus .shafa-phone-wa { display: inline-flex; min-height: 48px; margin-top: .5rem; }
+  body.shafa-phone-focus { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .shafa-phone-focus .stickybar a { min-width: 0; font-size: clamp(.79rem, 4vw, .94rem); }
+}
+@media (max-width: 700px) {
+  .shafa-phone-focus .shafa-desktop-note,
+  .shafa-phone-focus .shafa-main-actions :is(.btn-wa, .btn-whatsapp) { display: none; }
+  .shafa-phone-focus .shafa-mobile-emergency { display: inline; color: #fff; text-decoration: underline; }
+  .home-page.shafa-phone-focus .hero-in { padding: 25px 0 30px; }
+  .home-page.shafa-phone-focus .hero-ownership { margin-bottom: 12px; }
+  .home-page.shafa-phone-focus .hero h1 { font-size: clamp(31px, 8.8vw, 41px); line-height: 1.06; }
+  .shafa-toronto-page .svc-top { padding: 22px 0 29px; }
+  .shafa-toronto-page .svc-h1 { font-size: clamp(26px, 7vw, 38px); line-height: 1.12; }
+  .home-page.shafa-phone-focus .hero-in .lede,
+  .shafa-toronto-page .svc-lede { font-size: 16px; line-height: 1.45; margin: 12px 0 0; }
+  .shafa-phone-focus .shafa-main-actions {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px;
+  }
+  .shafa-phone-focus .shafa-main-actions .btn { min-height: 50px; min-width: 0; padding: 10px 6px; font-size: .91rem; text-align: center; }
+  .shafa-phone-focus .shafa-phone-proof {
+    display: flex; align-items: center; gap: 10px;
+    width: fit-content; max-width: 100%; min-height: 52px; margin-top: 14px;
+    padding: 5px 10px 5px 5px; border-radius: 10px;
+    background: #e0eaf2; color: #102d46; font-size: .83rem; line-height: 1.3; text-decoration: none;
+  }
+  .shafa-phone-proof img { flex: 0 0 50px; width: 50px; height: 50px; object-fit: cover; border-radius: 7px; }
+  .shafa-phone-proof strong { text-decoration: underline; text-underline-offset: 2px; }
+}
