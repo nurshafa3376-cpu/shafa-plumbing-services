@@ -319,3 +319,19 @@ header.shafa-top {
 .toronto-more { margin-top: .75rem; }
 .toronto-more summary { padding-block: .4rem; cursor: pointer; font-weight: 750; }
 .toronto-more li { margin-bottom: .4rem; }
+
+.shafa-service-route, #toronto-sink-drain { scroll-margin-top: 92px; }
+.shafa-route-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem;
+  list-style: none; padding: 0; margin: 0;
+}
+.shafa-route-grid a {
+  color: var(--ink, #102d46); display: flex; flex-direction: column; gap: .25rem;
+  padding: .9rem 1rem; height: 100%; border: 1px solid var(--line, #dbe5ee);
+  background: var(--bg-soft, #e0eaf2); border-radius: .65rem; text-decoration: none;
+}
+.shafa-route-grid a:hover strong { text-decoration: underline; }
+.shafa-route-grid a span { color: var(--ink-soft, #38556c); font-size: .9rem; }
+.shafa-visit-steps { padding-left: 1.3rem; margin: .55rem 0 .8rem; }
+.shafa-visit-steps li { padding-left: .2rem; margin: .35rem 0; }
+@media (max-width: 590px) { .shafa-route-grid { grid-template-columns: 1fr; } }
