@@ -215,3 +215,68 @@ summary:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Shared navigation for the public marketing pages. */
+header.shafa-top {
+  position: sticky; top: 0; z-index: 90; background: #fff;
+  color: #102d46; border-bottom: 1px solid #e0eaf2; backdrop-filter: none;
+}
+.shafa-top-inner {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  max-width: 1200px; width: calc(100% - 28px); margin-inline: auto; padding-block: 8px;
+}
+.shafa-top a, .shafa-top summary { text-decoration: none; }
+.shafa-top .shafa-top-brand {
+  display: flex; align-items: center; gap: 8px; margin-right: auto; min-width: 0;
+  color: #123653; font-size: .94rem; font-weight: 800; line-height: 1.15;
+}
+.shafa-top-brand img { width: 46px; height: 46px; object-fit: contain; flex: none; }
+.shafa-top-brand small { display: block; color: #38556c; margin-top: 3px; font-weight: 600; }
+.shafa-top .shafa-top-quick { display: flex; align-items: center; gap: 4px; }
+.shafa-top nav a, .shafa-top summary {
+  min-height: 44px; display: flex; align-items: center; color: #123653;
+  border-radius: 8px; padding: 7px 10px; font-weight: 700; line-height: 1.25;
+}
+.shafa-top nav a:hover, .shafa-top nav a[aria-current="page"], .shafa-top summary:hover,
+.shafa-top .shafa-menu[open] summary { background: #e0eaf2; }
+.shafa-top .shafa-menu { margin: 0; padding: 0; border: 0; background: none; }
+.shafa-top .shafa-menu summary {
+  list-style: none; gap: 4px; cursor: pointer; background: #f3f7fa;
+  border: 1px solid #d3e0ea; font-size: .91rem; white-space: nowrap;
+}
+.shafa-top .shafa-menu summary::-webkit-details-marker { display: none; }
+.shafa-top .shafa-menu[open] summary svg { transform: rotate(180deg); }
+.shafa-top .shafa-menu-panel {
+  position: absolute; top: calc(100% + 3px); right: 0; width: min(505px, 100%);
+  max-height: min(72dvh, 550px); overflow: auto; overscroll-behavior: contain;
+  background: #fff; color: #102d46; border: 1px solid #d3e0ea; border-radius: 12px;
+  box-shadow: 0 8px 30px #102d4633; padding: 10px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: .875rem;
+}
+.shafa-top .shafa-menu:not([open]) .shafa-menu-panel { display: none; }
+.shafa-menu-group b { display: block; padding: 8px 10px 3px; color: #38556c; }
+.shafa-top .shafa-menu-contacts { grid-column: 1 / -1; display: flex; gap: 8px; border-top: 1px solid #e0eaf2; }
+.shafa-top .shafa-menu-contacts a { flex: 1; justify-content: center; }
+.shafa-top .shafa-top-book {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 7px 12px;
+  flex: none; border-radius: 8px; background: #f59e0b; color: #0b2239;
+  font-weight: 800; font-size: .91rem; line-height: 1.25; white-space: nowrap;
+}
+.shafa-top .shafa-top-book:hover { background: #ffc057; }
+.shafa-top :is(a, summary):focus-visible { outline: 3px solid #a45300; outline-offset: 2px; }
+.shafa-resource-links > div { display: flex; flex-wrap: wrap; gap: .25rem .7rem; align-items: center; }
+.shafa-resource-links > div + div { border-left: 1px solid currentColor; padding-left: 1rem; }
+.shafa-resource-links a[aria-current="page"] { font-weight: 800; }
+@media (max-width: 940px) {
+  .shafa-top .shafa-top-quick { display: none; }
+}
+@media (max-width: 540px) {
+  .shafa-top-inner { width: calc(100% - 20px); gap: 6px; }
+  .shafa-top .shafa-top-brand { gap: 5px; font-size: .82rem; }
+  .shafa-top-brand img { width: 36px; height: 36px; }
+  .shafa-top-brand small { display: none; }
+  .shafa-top .shafa-top-book, .shafa-top .shafa-menu summary { padding-inline: 7px; font-size: .82rem; }
+  .shafa-top .shafa-menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shafa-resource-links { display: grid; justify-content: start; gap: .55rem; }
+  .shafa-resource-links > div + div { border-left: 0; padding-left: 0; }
+}
