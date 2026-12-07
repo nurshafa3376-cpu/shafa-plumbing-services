@@ -152,10 +152,17 @@ function getOrCreateFolder(name) {
 
 function getOrCreateLogSheet() {
   var files = DriveApp.getFilesByName(LOG_SHEET_NAME);
-  var ss;
-  if (files.hasNext()) {
-    ss = SpreadsheetApp.openById(files.next().getId());
-  } else {
+  var ss = null;
+  while (files.hasNext()) {
+    var f = files.next();
+    // Skip any non-spreadsheet file with the same name (e.g. this script
+    // project itself, which is also called "Shafa Website Bookings").
+    if (f.getMimeType() === MimeType.GOOGLE_SHEETS) {
+      ss = SpreadsheetApp.openById(f.getId());
+      break;
+    }
+  }
+  if (!ss) {
     ss = SpreadsheetApp.create(LOG_SHEET_NAME);
   }
   var sheet = ss.getSheets()[0];
