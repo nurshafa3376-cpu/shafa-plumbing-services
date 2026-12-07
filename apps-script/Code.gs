@@ -30,7 +30,7 @@
  * endpoint keeps running the old code.
  */
 
-var OWNER_EMAIL = "nurshafa3376@gmail.com";
+var OWNER_EMAIL = "info@shafaplumbing.ca";
 var PHOTO_FOLDER_NAME = "Shafa Bookings";
 var LOG_SHEET_NAME = "Shafa Website Bookings";
 var EVENT_MINUTES = 60;
