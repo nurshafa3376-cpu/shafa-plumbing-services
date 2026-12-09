@@ -204,7 +204,7 @@ const DEFAULT_SETTINGS = {
   bizPhone: "647-710-3376",
   bizEmail: "nurshafa3376@gmail.com",
   bizWeb: "www.shafaplumbing.ca",
-  bizLicence: "Licence No. P34765",
+  bizLicence: "",
   taxRate: 13,
   guarantee: GUARANTEE,
   payLine: "We accept cash, debit, credit cards and e-transfer.",
@@ -1108,7 +1108,7 @@ function previewHTML(d, t){
   <div class="docpage">
     <div class="dhead"><img src="/assets/logo.png" alt=""><div>
       <div style="font-weight:bold;color:var(--navy)">${esc(st.bizName)}</div>
-      <div class="small">${esc(st.bizAddr)}<br>${esc(st.bizPhone)} · ${esc(st.bizEmail)}<br>${esc(st.bizWeb)} · ${esc(st.bizLicence)}</div>
+      <div class="small">${esc(st.bizAddr)}<br>${esc(st.bizPhone)} · ${esc(st.bizEmail)}<br>${esc(st.bizWeb)}${st.bizLicence ? " · " + esc(st.bizLicence) : ""}</div>
     </div><div class="document-meta"><h2>${d.type}</h2><div class="small">${esc(d.number)}<br>${fmtDate(d.date)}<br>${d.type==="estimate" ? "Valid until: " : "Due: "}${fmtDate(d.dueDate)}</div></div></div>
     <p class="document-recipient"><strong>Bill to</strong><br> ${esc(d.clientName||"")}${d.clientAddr? "<br><span class='small'>"+esc(d.clientAddr)+"</span>":""}${d.clientPhone? "<br><span class='small'>"+esc(d.clientPhone)+"</span>":""}${d.clientEmail? "<br><span class='small'>"+esc(d.clientEmail)+"</span>":""}</p>
     <table aria-label="Invoice or estimate line items"><thead><tr><th scope="col">Description</th><th scope="col" class="r">Qty</th><th scope="col" class="r">Rate</th><th scope="col" class="r">Amount</th></tr></thead><tbody>
