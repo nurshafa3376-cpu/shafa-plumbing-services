@@ -640,7 +640,8 @@
       .bk-done .bk-after{font-size:14.5px;color:var(--ink-soft);text-align:left;margin:14px 0 0;line-height:1.5}
       .bk-done .bk-after b{color:var(--ink)}
     </style>
-  </head>
+    <script defer src="/assets/contact-tracking.js"></script>
+</head>
   <body>
 
 <header>
@@ -676,7 +677,7 @@
       <section class="bk-hero" aria-label="Book a plumber">
         <div class="wrap">
           <h1>Book a plumber</h1>
-          <p class="bk-sub">Tell us who you are and what you need. Pick any day and time that suits you — we are open 7 days a week, 7am–9pm.</p>
+          <p class="bk-sub">Tell us who you are and what you need. Choose your preferred day and time — we are open 7 days a week, 7am–9pm. We will confirm by text.</p>
 
           <div class="bk-card">
             <div class="bk-fail" id="bookingFail" role="alert" hidden>
@@ -932,7 +933,7 @@
                 return data;
               });
             })
-            .then(function () {
+            .then(function (data) {
               document.getElementById("doneName").textContent = payload.firstName;
               document.getElementById("doneJob").textContent = payload.service;
               document.getElementById("doneWhen").textContent = formatWhen(payload.date, payload.time);
@@ -941,8 +942,8 @@
               form.hidden = true;
               doneBox.hidden = false;
               doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
-              if (typeof gtag === "function") {
-                gtag("event", "booking_request", { service: payload.service, urgency: payload.urgency });
+              if (data && data.ok === true && data.eventId && typeof gtag === "function") {
+                try { gtag("event", "booking_request", { service: payload.service, urgency: payload.urgency, send_to: "G-YEZSCKK6D1" }); } catch (e) { /* analytics must not affect booking */ }
               }
             })
             .catch(function () {
