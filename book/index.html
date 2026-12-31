@@ -681,9 +681,9 @@
 
           <div class="bk-card">
             <div class="bk-fail" id="bookingFail" role="alert" hidden>
-              Sorry — your request did not go through. Please call us at
+              We could not confirm receipt of your request. Please call
               <a href="tel:+16477103376" target="_top">647-710-3376</a>
-              and we will book you in right away.
+              before trying again, so we can check whether your request reached us.
             </div>
 
             <form class="bk-form" id="bookingForm" novalidate>
@@ -889,8 +889,25 @@
           return dayText + " at " + h12 + ":" + t[1] + " " + ampm;
         }
 
+        // A 200 response alone is not proof of a Calendar booking.
+        // Google may return HTML (e.g. an authorization page) at HTTP 200.
+        function parseBookingResponse(res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text().then(function (text) {
+            var data;
+            try { data = JSON.parse(text); } catch (e) {
+              throw new Error("Booking response is not JSON");
+            }
+            if (!data || data.ok !== true || typeof data.eventId !== "string" || !data.eventId.trim()) {
+              throw new Error("Booking receipt was not confirmed");
+            }
+            return data;
+          });
+        }
+
         form.addEventListener("submit", function (ev) {
           ev.preventDefault();
+          if (submitBtn.disabled) return;
           failBox.hidden = true;
           if (!validate()) return;
 
@@ -924,15 +941,7 @@
                 body: JSON.stringify(payload)
               });
             })
-            .then(function (res) {
-              if (!res.ok) throw new Error("HTTP " + res.status);
-              return res.text().then(function (text) {
-                var data = null;
-                try { data = JSON.parse(text); } catch (e) { /* plain-text OK is fine */ }
-                if (data && data.ok === false) throw new Error("Endpoint refused the booking");
-                return data;
-              });
-            })
+            .then(parseBookingResponse)
             .then(function (data) {
               document.getElementById("doneName").textContent = payload.firstName;
               document.getElementById("doneJob").textContent = payload.service;
@@ -962,7 +971,7 @@
           <div>
             <h4>Shafa Plumbing Services</h4>
             <p style="margin:0;max-width:340px">Licensed &amp; insured plumbing for homes and businesses across Toronto, the GTA and Durham Region. Emergency calls, drains, installs and all types of plumbing.</p>
-            <p style="margin:14px 0 0">1-Year Warranty<br />Open 7 days a week, 7am–9pm</p>
+            <p style="margin:14px 0 0">1-Year Warranty on eligible leak repairs<br />Open 7 days a week, 7am–9pm</p>
           </div>
           <div>
             <h4>Services</h4>
