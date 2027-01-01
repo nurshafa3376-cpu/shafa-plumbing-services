@@ -681,9 +681,9 @@
 
           <div class="bk-card">
             <div class="bk-fail" id="bookingFail" role="alert" hidden>
-              Sorry — your request did not go through. Please call us at
+              We could not confirm that your request reached us. Please call
               <a href="tel:+16477103376" target="_top">647-710-3376</a>
-              and we will book you in right away.
+              before trying again, and we will check and book you in.
             </div>
 
             <form class="bk-form" id="bookingForm" novalidate>
@@ -720,6 +720,7 @@
                 <option>Sump pump</option>
                 <option>Backwater valve</option>
                 <option>Camera inspection</option>
+                <option>Frozen or burst pipe</option>
                 <option>Emergency plumber</option>
                 <option>Other plumbing</option>
               </select>
@@ -745,6 +746,11 @@
                 <button type="button" class="bk-chip" role="radio" aria-checked="false" data-urgency="Flexible">Flexible</button>
               </div>
 
+              <p class="bk-fail" id="bkCallNow" role="status" style="margin-top:14px" hidden>
+                <b>Is water leaking now?</b> Don’t wait for a text. Call
+                <a href="tel:+16477103376" target="_top">647-710-3376</a>. We’re open 7am–9pm, every day.
+              </p>
+
               <label for="bkProblem">Tell us about the problem</label>
               <textarea id="bkProblem" name="problem" rows="3" placeholder="e.g. Toilet keeps running, water bill going up…"></textarea>
 
@@ -753,7 +759,7 @@
               <p class="bk-photo-name" id="bkPhotoName" hidden></p>
               <p class="bk-err" id="err-bkPhoto" hidden>That photo is too big — please choose one under 5 MB.</p>
 
-              <button type="submit" class="bk-cta" id="bkSubmit">Book My Visit</button>
+              <button type="submit" class="bk-cta" id="bkSubmit">Request my visit</button>
               <p class="bk-fine">No payment now. We confirm your time by text before we come.</p>
             </form>
 
@@ -809,8 +815,17 @@
             chip.classList.add("on");
             chip.setAttribute("aria-checked", "true");
             urgency = chip.getAttribute("data-urgency");
+            updateCallNow();
           });
         });
+
+        // Urgent jobs: tell the customer to phone instead of waiting for a text.
+        var serviceInput = document.getElementById("bkService");
+        function updateCallNow() {
+          var urgentJob = serviceInput.value === "Frozen or burst pipe" || serviceInput.value === "Emergency plumber";
+          document.getElementById("bkCallNow").hidden = !(urgency === "Emergency" || urgentJob);
+        }
+        serviceInput.addEventListener("change", updateCallNow);
 
         // Photo picker: show the chosen file name; flag oversize early.
         photoInput.addEventListener("change", function () {
@@ -927,9 +942,9 @@
             .then(function (res) {
               if (!res.ok) throw new Error("HTTP " + res.status);
               return res.text().then(function (text) {
-                var data = null;
-                try { data = JSON.parse(text); } catch (e) { /* plain-text OK is fine */ }
-                if (data && data.ok === false) throw new Error("Endpoint refused the booking");
+                // A 200 response alone is not proof: Google can return an HTML page at 200.
+                var data = JSON.parse(text);
+                if (!data || data.ok !== true) throw new Error("Booking was not confirmed");
                 return data;
               });
             })
@@ -948,7 +963,7 @@
             })
             .catch(function () {
               submitBtn.disabled = false;
-              submitBtn.textContent = "Book My Visit";
+              submitBtn.textContent = "Request my visit";
               failBox.hidden = false;
               failBox.scrollIntoView({ behavior: "smooth", block: "center" });
             });
