@@ -192,7 +192,12 @@ const todayStr = (d=new Date()) => d.toISOString().slice(0,10);
 const addDays = (ds, n) => { const d = new Date(ds+"T12:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
 const fmtDate = ds => ds ? new Date(ds+"T12:00:00").toLocaleDateString("en-CA",{month:"short",day:"numeric",year:"numeric"}) : "";
 
-const GUARANTEE = "The Guarantee shall be for labour only in respect of faulty workmanship for 12 months from the date of completion with the manufacturers warranty in force. The Guarantee will become null & void if the work/appliance completed/supplied by the Company is: (a) Subject to misuse or negligence. (b) Repaired, modified or tampered with by anyone other than a Company operative. The Company will accept no liability for, or guarantee suitability, materials supplied by the Customer & will accept no liability for any consequential damage or fault. The company will not guarantee any work in respect of blockages in waste & drainage systems etc. Work is guaranteed only in respect of work directly undertaken by the company & payment in fully has been made.";
+/* Each document keeps the guarantee it was created with. Documents made
+   before 2027-01-01 have none stored, so they print the earlier text
+   (settings.legacyGuarantee). New documents get settings.guarantee. */
+const OLD_GUARANTEE = "The Guarantee shall be for labour only in respect of faulty workmanship for 12 months from the date of completion with the manufacturers warranty in force. The Guarantee will become null & void if the work/appliance completed/supplied by the Company is: (a) Subject to misuse or negligence. (b) Repaired, modified or tampered with by anyone other than a Company operative. The Company will accept no liability for, or guarantee suitability, materials supplied by the Customer & will accept no liability for any consequential damage or fault. The company will not guarantee any work in respect of blockages in waste & drainage systems etc. Work is guaranteed only in respect of work directly undertaken by the company & payment in fully has been made.";
+const GUARANTEE = "All leak repairs are covered by a 1-year warranty from the date of completion. Parts are covered by the manufacturer's warranty where applicable. The warranty will become null & void if the repair completed by the Company is: (a) Subject to misuse or negligence. (b) Repaired, modified or tampered with by anyone other than a Company operative. The Company will accept no liability for, or guarantee suitability, materials supplied by the Customer & will accept no liability for any consequential damage or fault. The company will not guarantee any work in respect of blockages in waste & drainage systems etc. Work is guaranteed only in respect of work directly undertaken by the company & payment in fully has been made.";
+function guaranteeOf(d){ return (d && d.guarantee) || S.settings.legacyGuarantee || OLD_GUARANTEE; }
 const DEFAULT_SETTINGS = {
   bizName: "Shafa Plumbing Services",
   bizAddr: "Scarborough, Ontario",
@@ -202,6 +207,7 @@ const DEFAULT_SETTINGS = {
   bizLicence: "",
   taxRate: 13,
   guarantee: GUARANTEE,
+  legacyGuarantee: OLD_GUARANTEE,
   payLine: "We accept cash, debit, credit cards and e-transfer.",
   invSeq: 0, estSeq: 0
 };
@@ -254,7 +260,15 @@ async function loadAll(){
   const sref = doc(db,"settings","main");
   const ss = await getDoc(sref);
   if (!ss.exists()) { await setDoc(sref, DEFAULT_SETTINGS); S.settings = {...DEFAULT_SETTINGS}; }
-  else S.settings = {...DEFAULT_SETTINGS, ...ss.data()};
+  else {
+    const saved = ss.data();
+    if (saved.legacyGuarantee === undefined) {
+      // One time: keep the text already in use for existing documents, then switch new ones to the website wording.
+      const patch = { legacyGuarantee: saved.guarantee || OLD_GUARANTEE, guarantee: GUARANTEE };
+      await updateDoc(sref, patch); Object.assign(saved, patch);
+    }
+    S.settings = {...DEFAULT_SETTINGS, ...saved};
+  }
   const itemsSnap = await getDocs(collection(db,"items"));
   if (itemsSnap.empty) { for (const it of SEED_ITEMS) await addDoc(collection(db,"items"), it); }
   onSnapshot(collection(db,"clients"), sn => { S.clients = sn.docs.map(d=>({id:d.id,...d.data()})); if(!$("#appView").classList.contains("hidden")) render(); });
@@ -302,7 +316,7 @@ function docEmailPayload(viewLink){
     items,
     subtotal: t.sub, discount: t.disc, taxRate: t.rate, tax: t.tax, total: t.total, paid: t.paid, balance: t.balance,
     deposit: (d.deposit && d.deposit.enabled) ? (+d.deposit.value||0) : 0,
-    notes: d.notes||"", viewLink: viewLink||"", payLine: st.payLine||"", guarantee: st.guarantee||"",
+    notes: d.notes||"", viewLink: viewLink||"", payLine: st.payLine||"", guarantee: guaranteeOf(d),
     bizName: st.bizName||"", bizAddr: st.bizAddr||"", bizPhone: st.bizPhone||"",
     bizEmail: st.bizEmail||"", bizWeb: st.bizWeb||"", bizLicence: st.bizLicence||""
   };
@@ -371,7 +385,7 @@ function viewSnapshot(d){
     subtotal: t.sub, discount: t.disc, taxRate: t.rate, tax: t.tax, total: t.total, paid: t.paid, balance: t.balance,
     deposit: (d.deposit && d.deposit.enabled) ? (+d.deposit.value||0) : 0, notes: d.notes||"",
     bizName: st.bizName||"", bizAddr: st.bizAddr||"", bizPhone: st.bizPhone||"", bizEmail: st.bizEmail||"",
-    bizWeb: st.bizWeb||"", bizLicence: st.bizLicence||"", payLine: st.payLine||"", guarantee: st.guarantee||"", updatedAt: Date.now() };
+    bizWeb: st.bizWeb||"", bizLicence: st.bizLicence||"", payLine: st.payLine||"", guarantee: guaranteeOf(d), updatedAt: Date.now() };
 }
 async function ensureViewLink(){
   const d = curDoc(); if (!d) return "";
@@ -717,7 +731,7 @@ function renderMore(){
         clientId, clientName: cd.name||"", clientPhone: cd.phone||"", clientEmail: cd.email||"", clientAddr: cd.addr||"",
         items: (data.doc.items||[]).map(it => ({ desc: it.desc||it.name||"", qty: +it.qty||1, rate: (it.rate!=null? +it.rate : +it.price)||0 })),
         discount: { type:"amt", value:0 }, taxOff: data.doc.taxRate === 0,
-        deposit: { enabled:false, value:0 }, notes: data.doc.notes||"", status: type==="invoice" ? "draft" : "open", sigLine: false, photos: [], createdAt: Date.now()
+        deposit: { enabled:false, value:0 }, notes: data.doc.notes||"", status: type==="invoice" ? "draft" : "open", sigLine: false, photos: [], createdAt: Date.now(), guarantee: S.settings.guarantee
       });
       alert("Imported ✓ " + num + " for " + (cd.name||"client") + " — find it in your " + (type==="invoice" ? "Invoices" : "Estimates") + " tab.");
       S.tab = type==="invoice" ? "invoices" : "estimates"; S.view = "list"; render();
@@ -790,7 +804,7 @@ async function newDoc(type){
     type, number:num, date: todayStr(), terms: type==="invoice" ? "48h" : "30", dueDate: addDays(todayStr(), type==="invoice" ? 2 : 30),
     clientId:"", clientName:"", clientPhone:"", clientEmail:"", clientAddr:"",
     items:[{desc:"", qty:1, rate:0}], discount:{type:"amt", value:0}, taxOff:false,
-    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now()
+    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now(), guarantee: S.settings.guarantee
   });
   S.editId = ref.id; S.view="editor"; S.editSeg="edit";
 }
@@ -800,7 +814,7 @@ async function newDocForClient(type, c){
     type, number:num, date: todayStr(), terms: type==="invoice" ? "48h" : "30", dueDate: addDays(todayStr(), type==="invoice" ? 2 : 30),
     clientId: c.id, clientName: c.name||"", clientPhone: c.phone||"", clientEmail: c.email||"", clientAddr: clientAddr(c),
     items:[{desc:"", qty:1, rate:0}], discount:{type:"amt", value:0}, taxOff:false,
-    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now()
+    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now(), guarantee: S.settings.guarantee
   });
   S.editId = ref.id; S.view="editor"; S.editSeg="edit"; render();
 }
@@ -808,7 +822,7 @@ function curDoc(){ return S.docs.find(d=>d.id===S.editId); }
 async function copyDocToInvoice(d){
   const {id, ...data} = d;
   const num = await nextNumber("invoice");
-  const ref = await addDoc(collection(db,"documents"), {...data, type:"invoice", number:num, status:"draft", date: todayStr(), terms:"48h", dueDate: addDays(todayStr(),2), createdAt: Date.now()});
+  const ref = await addDoc(collection(db,"documents"), {...data, guarantee: data.type==="estimate" ? guaranteeOf(data) : S.settings.guarantee, type:"invoice", number:num, status:"draft", date: todayStr(), terms:"48h", dueDate: addDays(todayStr(),2), createdAt: Date.now()});
   S.tab = "invoices"; S.editId = ref.id; S.view="editor"; S.editSeg="edit"; E = null; render();
 }
 async function newInvoiceFromSqJob(c, j){
@@ -817,7 +831,7 @@ async function newInvoiceFromSqJob(c, j){
     type:"invoice", number:num, date: todayStr(), terms:"48h", dueDate: addDays(todayStr(),2),
     clientId: c.id, clientName: c.name||"", clientPhone: c.phone||"", clientEmail: c.email||"", clientAddr: clientAddr(c),
     items:[{desc: j.desc||"", qty:1, rate: +j.amount||0}], discount:{type:"amt", value:0}, taxOff:true,
-    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now()
+    deposit:{enabled:false, value:0}, notes:"", status:"draft", sigLine:false, photos:[], createdAt: Date.now(), guarantee: S.settings.guarantee
   });
   S.tab = "invoices"; S.editId = ref.id; S.view="editor"; S.editSeg="edit"; E = null; render();
 }
@@ -1056,14 +1070,14 @@ function bindEditor(E0, t0){
     if (!confirm("Make an invoice from this estimate?")) return;
     const {id, ...data} = E;
     const num = await nextNumber("invoice");
-    await addDoc(collection(db,"documents"), {...data, type:"invoice", number:num, status:"draft", date: todayStr(), terms:"48h", dueDate: addDays(todayStr(),2), createdAt: Date.now()});
+    await addDoc(collection(db,"documents"), {...data, guarantee: guaranteeOf(data), type:"invoice", number:num, status:"draft", date: todayStr(), terms:"48h", dueDate: addDays(todayStr(),2), createdAt: Date.now()});
     await updateDoc(doc(db,"documents", S.editId), {...data, status:"closed"});
     alert("Invoice "+num+" created."); S.view="list"; S.tab="invoices"; E=null; render();
   };
   $("#mDup").onclick = async () => {
     const {id, ...data} = E;
     const num = await nextNumber(E.type);
-    const ref = await addDoc(collection(db,"documents"), {...data, number:num, status: E.type==="invoice"?"draft":"open", createdAt: Date.now()});
+    const ref = await addDoc(collection(db,"documents"), {...data, guarantee: S.settings.guarantee, number:num, status: E.type==="invoice"?"draft":"open", createdAt: Date.now()});
     S.editId = ref.id; E=null; renderEditor();
   };
   const mr = $("#mReview"); if (mr) mr.onclick = () => askReview(E.clientName, E.clientPhone);
@@ -1113,7 +1127,7 @@ function previewHTML(d, t){
     ${d.notes?`<p><strong>Notes:</strong> ${esc(d.notes)}</p>`:""}
     ${(d.photos&&d.photos.length)?`<div style="margin-top:12px"><strong>Job photos:</strong><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${d.photos.map(p=>`<img src="${esc(p.url)}" style="width:31%;border:1px solid var(--line);border-radius:6px">`).join("")}</div></div>`:""}
     ${d.sigLine?`<div style="margin-top:26px;display:flex;gap:30px"><div style="flex:1;border-top:1px solid #333;padding-top:5px" class="small">Client signature</div><div style="flex:1;border-top:1px solid #333;padding-top:5px" class="small">Date</div></div>`:""}
-    <div class="terms"><strong>Guarantee:</strong> ${esc(st.guarantee)}</div>
+    <div class="terms"><strong>Guarantee:</strong> ${esc(guaranteeOf(d))}</div>
     <p style="margin-top:16px">Thank you for your business.<br>— ${esc(st.bizName)}</p>
   </div>`;
 }
@@ -1262,7 +1276,7 @@ function renderSettings(){
   <label>Licence line</label><input id="sLic" value="${esc(st.bizLicence)}">
   <label>Tax rate % (HST)</label><input id="sTax" type="number" step="0.1" value="${st.taxRate}">
   <label>Payment methods line</label><input id="sPay" value="${esc(st.payLine)}">
-  <label>Guarantee text (prints on every document)</label><textarea id="sGuar" rows="8">${esc(st.guarantee)}</textarea>
+  <label>Guarantee text (prints on new documents; earlier ones keep their own)</label><textarea id="sGuar" rows="8">${esc(st.guarantee)}</textarea>
   <button class="btn btn-red" id="sSave">Save Settings</button></div>`;
   $("#backBtn").onclick = () => { S.view="list"; render(); };
   $("#sSave").onclick = async () => {
