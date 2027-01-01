@@ -179,16 +179,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-/* ---------- DIRECT EMAIL SEND — CONFIG ----------
-   "Send by Email" can send DIRECTLY from this app through a small
-   Google Apps Script relay that runs under the owner's own Google
-   account (see direct-email/DEPLOY-STEPS.md and apps-script.gs).
-   After that relay is deployed, paste its web-app URL and the shared
-   secret token here. While the URL/token below are still placeholders,
-   directSendReady() is false and "Send by Email" keeps the OLD
-   behaviour (opens your own mail app) — nothing breaks. */
+/* ---------- DIRECT EMAIL SEND ----------
+   Sends through a Google Apps Script under the owner's Google account
+   (apps-script/Invoice-Email.gs). That script checks the owner's live
+   sign-in on every request, so no secret is stored on this page. */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyFTS0bTealC7aqjgbuwjTDP80f8XIiDcn0LWvkqLJUkt3MhHi7_9hvY9Q_C9-bWUjKg/exec";
-const APPS_SCRIPT_TOKEN = "809ca534992975b1f69ab5d4abf0847b57b4cb750b9391a5";
 
 const $ = s => document.querySelector(s);
 const money = n => "$" + (Math.round((+n||0)*100)/100).toLocaleString("en-CA",{minimumFractionDigits:2, maximumFractionDigits:2});
@@ -200,7 +195,7 @@ const fmtDate = ds => ds ? new Date(ds+"T12:00:00").toLocaleDateString("en-CA",{
 const GUARANTEE = "The Guarantee shall be for labour only in respect of faulty workmanship for 12 months from the date of completion with the manufacturers warranty in force. The Guarantee will become null & void if the work/appliance completed/supplied by the Company is: (a) Subject to misuse or negligence. (b) Repaired, modified or tampered with by anyone other than a Company operative. The Company will accept no liability for, or guarantee suitability, materials supplied by the Customer & will accept no liability for any consequential damage or fault. The company will not guarantee any work in respect of blockages in waste & drainage systems etc. Work is guaranteed only in respect of work directly undertaken by the company & payment in fully has been made.";
 const DEFAULT_SETTINGS = {
   bizName: "Shafa Plumbing Services",
-  bizAddr: "106 Cleta Dr, Scarborough, ON M1K 3G7",
+  bizAddr: "Scarborough, Ontario",
   bizPhone: "647-710-3376",
   bizEmail: "nurshafa3376@gmail.com",
   bizWeb: "www.shafaplumbing.ca",
@@ -293,15 +288,13 @@ const badgeCls = s => ({"Open":"b-open","Closed":"b-closed","Draft":"b-draft","S
 
 /* ---------- DIRECT EMAIL SEND (Apps Script relay) ---------- */
 function directSendReady(){
-  return /^https:\/\/script\.google\.com\//.test(APPS_SCRIPT_URL||"")
-    && !!APPS_SCRIPT_TOKEN && APPS_SCRIPT_TOKEN !== "TOKEN_NOT_SET";
+  return /^https:\/\/script\.google\.com\//.test(APPS_SCRIPT_URL||"") && !!auth.currentUser;
 }
 function docEmailPayload(viewLink){
   const d = E, st = S.settings, t = totals({...E, id:S.editId});
   const items = (d.items||[]).filter(i=>i.desc||i.rate)
     .map(i=>({desc:i.desc||"", qty:+i.qty||0, rate:+i.rate||0, amount:(+i.qty||0)*(+i.rate||0)}));
   return {
-    token: APPS_SCRIPT_TOKEN,
     to: (d.clientEmail||"").trim(),
     subject: `${st.bizName} — ${d.type==="invoice"?"Invoice":"Estimate"} ${d.number}`,
     docType: d.type, number: d.number, date: d.date||"", dueDate: d.dueDate||"", terms: d.terms||"",
@@ -332,7 +325,7 @@ async function sendDocEmail(btn, mailtoFallback){
     const res = await fetch(APPS_SCRIPT_URL, {
       method: "POST",
       headers: {"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify(docEmailPayload(viewLink))
+      body: JSON.stringify({...docEmailPayload(viewLink), idToken: await auth.currentUser.getIdToken()})
     });
     const data = JSON.parse(await res.text());
     if (!data || data.ok !== true) throw new Error((data && data.error) || "send_failed");
