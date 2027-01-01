@@ -1,0 +1,168 @@
+/* Shared header and button colours for every page. Red is used only for calling. */
+header.shafa-top {
+  position: sticky; top: 0; z-index: 90; background: #fff;
+  color: #102d46; border-bottom: 1px solid #e0eaf2; backdrop-filter: none;
+}
+.shafa-top-inner {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  max-width: 1200px; width: calc(100% - 28px); margin-inline: auto; padding-block: 8px;
+}
+.shafa-top a, .shafa-top summary { text-decoration: none; }
+.shafa-top .shafa-top-brand {
+  display: flex; align-items: center; gap: 8px; margin-right: auto; min-width: 0;
+  color: #123653; font-size: .94rem; font-weight: 800; line-height: 1.15;
+}
+.shafa-top-brand img { width: 46px; height: 46px; object-fit: contain; flex: none; }
+.shafa-top-brand small { display: block; color: #38556c; margin-top: 3px; font-weight: 600; }
+.shafa-top .shafa-top-quick { display: flex; align-items: center; gap: 4px; }
+.shafa-top nav a, .shafa-top summary {
+  min-height: 44px; display: flex; align-items: center; color: #123653;
+  border-radius: 8px; padding: 7px 10px; font-weight: 700; line-height: 1.25;
+}
+.shafa-top nav a:hover, .shafa-top nav a[aria-current="page"], .shafa-top summary:hover,
+.shafa-top .shafa-menu[open] summary { background: #e0eaf2; }
+.shafa-top .shafa-menu { margin: 0; padding: 0; border: 0; background: none; }
+.shafa-top .shafa-menu summary {
+  list-style: none; gap: 4px; cursor: pointer; background: #f3f7fa;
+  border: 1px solid #d3e0ea; font-size: .91rem; white-space: nowrap;
+}
+.shafa-top .shafa-menu summary::-webkit-details-marker { display: none; }
+.shafa-top .shafa-menu[open] summary svg { transform: rotate(180deg); }
+.shafa-top .shafa-menu-panel {
+  position: absolute; top: calc(100% + 3px); right: 0; width: min(505px, 100%);
+  max-height: min(72dvh, 550px); overflow: auto; overscroll-behavior: contain;
+  background: #fff; color: #102d46; border: 1px solid #d3e0ea; border-radius: 12px;
+  box-shadow: 0 8px 30px #102d4633; padding: 10px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: .875rem;
+}
+.shafa-top .shafa-menu:not([open]) .shafa-menu-panel { display: none; }
+.shafa-menu-group b { display: block; padding: 8px 10px 3px; color: #38556c; }
+.shafa-top .shafa-menu-contacts { grid-column: 1 / -1; display: flex; gap: 8px; border-top: 1px solid #e0eaf2; }
+.shafa-top .shafa-menu-contacts a { flex: 1; justify-content: center; }
+.shafa-top .shafa-top-book {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 7px 12px;
+  flex: none; border-radius: 8px; background: #f59e0b; color: #0b2239;
+  font-weight: 800; font-size: .91rem; line-height: 1.25; white-space: nowrap;
+}
+.shafa-top .shafa-top-book:hover { background: #ffc057; }
+.shafa-top :is(a, summary):focus-visible { outline: 3px solid #a45300; outline-offset: 2px; }
+.shafa-resource-links > div { display: flex; flex-wrap: wrap; gap: .25rem .7rem; align-items: center; }
+.shafa-resource-links > div + div { border-left: 1px solid currentColor; padding-left: 1rem; }
+.shafa-resource-links a[aria-current="page"] { font-weight: 800; }
+@media (max-width: 940px) {
+  .shafa-top .shafa-top-quick { display: none; }
+}
+@media (max-width: 540px) {
+  .shafa-top-inner { width: calc(100% - 20px); gap: 6px; }
+  .shafa-top .shafa-top-brand { gap: 5px; font-size: .82rem; }
+  .shafa-top-brand img { width: 36px; height: 36px; }
+  .shafa-top-brand small { display: none; }
+  .shafa-top .shafa-top-book, .shafa-top .shafa-menu summary { padding-inline: 7px; font-size: .82rem; }
+  .shafa-top .shafa-menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shafa-resource-links { display: grid; justify-content: start; gap: .55rem; }
+  .shafa-resource-links > div + div { border-left: 0; padding-left: 0; }
+}
+
+/* Home service areas: Toronto first, secondary districts, then remaining coverage. */
+.home-local .home-local-toronto { border: 2px solid #f59e0b; gap: 1rem; }
+.home-local .home-local-label {
+  margin: 0 0 .25rem; color: var(--ink-soft, #36566e); font-size: .8rem;
+  font-weight: 800; letter-spacing: .035em; text-transform: uppercase;
+}
+.home-local .home-local-toronto h3 a { color: inherit; }
+.home-local .home-local-zones, .home-local .home-local-districts ul {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0; margin: .65rem 0 0; gap: .75rem; list-style: none;
+}
+.home-local .home-local-zones li, .home-local .home-local-districts li { display: block; min-width: 0; }
+.home-local .home-local-zones a, .home-local .home-local-districts a {
+  display: flex; flex-direction: column; gap: .25rem; height: 100%; padding: .85rem 1rem;
+  color: var(--ink, #102d46); border: 1px solid var(--line, #dbe5ee); border-radius: .65rem;
+  background: var(--bg-soft, #edf4f9); text-decoration: none; line-height: 1.35;
+}
+.home-local .home-local-zones a:hover strong, .home-local .home-local-districts a:hover strong { text-decoration: underline; }
+.home-local .home-local-zones a span, .home-local .home-local-districts a span { font-size: .9rem; color: var(--ink-soft, #36566e); }
+.home-local .home-local-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-local .home-local-districts, .home-local .home-local-other { margin-top: 1.35rem; }
+.home-local .home-local-chips {
+  display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; margin: .55rem 0 0; padding: 0;
+}
+.home-local .home-local-chips a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .75rem;
+  border: 1px solid var(--line, #dbe5ee); border-radius: 999px; color: inherit;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.home-local .home-local-other p { margin-top: .5rem; }
+.home-local [id] { scroll-margin-top: 92px; }
+@media (max-width: 670px) {
+  .home-local .home-local-zones, .home-local .home-local-districts ul { grid-template-columns: 1fr; }
+}
+
+.toronto-more { margin-top: .75rem; }
+.toronto-more summary { padding-block: .4rem; cursor: pointer; font-weight: 750; }
+.toronto-more li { margin-bottom: .4rem; }
+
+.shafa-service-route, #toronto-sink-drain { scroll-margin-top: 92px; }
+.shafa-route-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem;
+  list-style: none; padding: 0; margin: 0;
+}
+.shafa-route-grid a {
+  color: var(--ink, #102d46); display: flex; flex-direction: column; gap: .25rem;
+  padding: .9rem 1rem; height: 100%; border: 1px solid var(--line, #dbe5ee);
+  background: var(--bg-soft, #e0eaf2); border-radius: .65rem; text-decoration: none;
+}
+.shafa-route-grid a:hover strong { text-decoration: underline; }
+.shafa-route-grid a span { color: var(--ink-soft, #38556c); font-size: .9rem; }
+.shafa-visit-steps { padding-left: 1.3rem; margin: .55rem 0 .8rem; }
+.shafa-visit-steps li { padding-left: .2rem; margin: .35rem 0; }
+@media (max-width: 590px) { .shafa-route-grid { grid-template-columns: 1fr; } }
+
+
+/* Focus the first phone screen on urgent calls and scheduled bookings. */
+.shafa-phone-proof, .shafa-phone-wa, .shafa-mobile-emergency { display: none; }
+@media (max-width: 900px) {
+  .shafa-phone-focus .wa-float { display: none; }
+  .shafa-phone-focus .shafa-phone-wa { display: inline-flex; min-height: 48px; margin-top: .5rem; }
+  body.shafa-phone-focus { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .shafa-phone-focus .stickybar a { min-width: 0; font-size: clamp(.79rem, 4vw, .94rem); }
+}
+@media (max-width: 700px) {
+  .shafa-phone-focus .shafa-desktop-note,
+  .shafa-phone-focus .shafa-main-actions :is(.btn-wa, .btn-whatsapp) { display: none; }
+  .shafa-phone-focus .shafa-mobile-emergency { display: inline; color: #fff; text-decoration: underline; }
+  .home-page.shafa-phone-focus .hero-in { padding: 25px 0 30px; }
+  .home-page.shafa-phone-focus .hero-ownership { margin-bottom: 12px; }
+  .home-page.shafa-phone-focus .hero h1 { font-size: clamp(31px, 8.8vw, 41px); line-height: 1.06; }
+  .shafa-toronto-page .svc-top { padding: 22px 0 29px; }
+  .shafa-toronto-page .svc-h1 { font-size: clamp(26px, 7vw, 38px); line-height: 1.12; }
+  .home-page.shafa-phone-focus .hero-in .lede,
+  .shafa-toronto-page .svc-lede { font-size: 16px; line-height: 1.45; margin: 12px 0 0; }
+  .shafa-phone-focus .shafa-main-actions {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px;
+  }
+  .shafa-phone-focus .shafa-main-actions .btn { min-height: 50px; min-width: 0; padding: 10px 6px; font-size: .91rem; text-align: center; }
+  .shafa-phone-focus .shafa-phone-proof {
+    display: flex; align-items: center; gap: 10px;
+    width: fit-content; max-width: 100%; min-height: 52px; margin-top: 14px;
+    padding: 5px 10px 5px 5px; border-radius: 10px;
+    background: #e0eaf2; color: #102d46; font-size: .83rem; line-height: 1.3; text-decoration: none;
+  }
+  .shafa-phone-proof img { flex: 0 0 50px; width: 50px; height: 50px; object-fit: cover; border-radius: 7px; }
+  .shafa-phone-proof strong { text-decoration: underline; text-underline-offset: 2px; }
+}
+
+.shafa-top, .shafa-top *{box-sizing:border-box}
+.shafa-top .shafa-top-book{background:#fff;color:#01375B;border:2px solid #01375B}
+.shafa-top .shafa-top-book:hover{background:#01375B;color:#fff}
+.shafa-top .shafa-top-call{display:none}
+@media(min-width:1000px){.shafa-top .shafa-top-call{display:inline-flex;align-items:center;min-height:44px;background:#C8201F;color:#fff;font-weight:700;padding:0 16px;border-radius:8px;white-space:nowrap}}
+.emergency{background:#062A45}
+.btn-call{background:#C8201F}
+.btn-gold{background:#01375B;color:#fff}
+.btn-gold:hover{background:#062A45;color:#fff}
+.btn-wa{background:#fff;color:#01375B;box-shadow:inset 0 0 0 2px #01375B}
+.btn-wa:hover{background:#eef4f8;color:#01375B}
+.hero .btn-gold,.book .btn-gold{background:#fff;color:#062A45}
+.hero .btn-gold:hover,.book .btn-gold:hover{background:#dfeaf2;color:#062A45}
+@media(prefers-color-scheme:dark){.btn-gold{background:#fff;color:#062A45}.btn-gold:hover{background:#dfeaf2;color:#062A45}}

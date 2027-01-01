@@ -532,13 +532,21 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [         {           "@type": "Question",           "name": "How much does a plumber charge to replace a toilet?",           "acceptedAnswer": { "@type": "Answer", "text": "Price depends on toilet type, floor condition, flange and water line. We check first and confirm exact price before work begins." }         },         {           "@type": "Question",           "name": "Do plumbers install dishwashers?",           "acceptedAnswer": { "@type": "Answer", "text": "Yes. We connect water, drain and shut-off valve, then test for leaks." }         },         {           "@type": "Question",           "name": "Who pays for plumbing repairs in a condo?",           "acceptedAnswer": { "@type": "Answer", "text": "Usually owner pays inside unit. Condo corporation pays common pipes. Check condo rules first." }         },         {           "@type": "Question",           "name": "How much does it cost to replace galvanized pipes?",           "acceptedAnswer": { "@type": "Answer", "text": "Depends on pipe length, access and walls. We inspect and confirm exact price before work." }         },         {           "@type": "Question",           "name": "How much does it cost to fix a burst pipe?",           "acceptedAnswer": { "@type": "Answer", "text": "Depends on location and damage. Shut main water off and call. Exact price confirmed before repair." }         },
+  "mainEntity": [
     {
       "@type": "Question",
       "name": "How much does a plumber cost?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Every job is different, so we find the cause first and confirm your price before any work begins — no surprises, no open-ended billing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I book a plumber?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Request a visit online with your preferred time; no account is needed. We’ll text you to confirm. You can also call or text 647-710-3376. We take bookings 7 days a week, 7am–9pm."
       }
     },
     {
@@ -559,26 +567,10 @@
     },
     {
       "@type": "Question",
-      "name": "How do I book a plumber?",
+      "name": "Who pays for plumbing repairs in a condo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Request a visit online with your preferred time; no account is needed. We’ll text you to confirm. You can also call or text 647-710-3376. We take bookings 7 days a week, 7am–9pm."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which areas do you serve?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Toronto, Scarborough, North York, Etobicoke, East York, Markham, Richmond Hill, Pickering, Ajax, Oshawa and the rest of the GTA and Durham Region."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What payment methods do you accept?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We accept all types of payment — cash, debit, credit cards and e-transfer."
+        "text": "Usually the owner pays for plumbing inside the unit, and the condo corporation pays for shared pipes. Check your condo's rules first."
       }
     }
   ]
@@ -599,31 +591,57 @@
       .wa-float:hover{background:#0d6e39}
       .wa-float:focus-visible{outline:3px solid #01375B;outline-offset:2px}
       @media (max-width:900px){ .wa-float{right:14px;bottom:92px;width:54px;height:54px} }
-    </style>
+    
+      .faq-list .faq-item{border-top:1px solid var(--line);padding:18px 0;margin:0;max-width:820px}
+      .why-list .n{font-size:17px}
+      /* Home page layout */
+      .pick-h{font-size:20px;font-weight:800;color:var(--navy-ink);margin:34px 0 14px}
+      .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .pick{display:flex;align-items:center;gap:14px;background:var(--bg-card,#fff);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);padding:18px}
+      .pick:hover{border-color:var(--navy)}
+      .pick svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+      .pick b{display:block;font-size:18px;line-height:1.25;color:var(--navy-ink)}
+      .pick span span{display:block;font-size:15px;color:var(--ink-soft);line-height:1.35;margin-top:3px}
+      .after{margin:28px 0 0;display:flex;gap:12px;flex-wrap:wrap}
+      .btn-line{border:2px solid var(--navy);color:var(--navy);background:transparent}
+      .rate{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+      .rate h2{font-size:clamp(28px,4vw,40px);font-weight:800;color:var(--navy-ink)}
+      .rate p{color:var(--ink-soft);font-size:17px;margin:10px 0 0;max-width:560px}
+      .rate-b{display:flex;gap:12px;flex-wrap:wrap}
+      .get{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+      .get-c{background:#fff;color:#0b2239;border-radius:10px;padding:20px;text-decoration:none;text-align:left;overflow-wrap:anywhere}
+      .get-c b{display:block;font-size:21px}.get-c span{display:block;font-weight:600;margin-top:6px}.get-c small{display:block;color:#4a6275;font-size:14px;margin-top:4px}
+      .get-c:hover{background:#eef4f8}
+      @media(prefers-color-scheme:dark){.pick svg{stroke:#fff}.pick b,.pick-h,.rate h2{color:#fff}.btn-line{color:#fff;border-color:#fff}}
+      @media(max-width:960px){.picks,.get{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:620px){.picks{grid-template-columns:1fr}.pick{padding:15px}.get{grid-template-columns:1fr;gap:10px}.get-c{padding:15px 18px}}
+</style>
   <script defer src="/assets/contact-tracking.js"></script>
+  <script defer src="/assets/site-menu.js"></script>
+<link rel="stylesheet" href="/assets/brand.css" />
 </head>
   <body>
 
     
 
-    <header>
-      <div class="wrap header-in">
-        <a class="brand" href="#top" aria-label="Shafa Plumbing Services — home">
-          <img src="/assets/home/logo.png" alt="Shafa Plumbing Services logo" width="52" height="52" />
-          <span>
-            <span class="bname">Shafa Plumbing Services</span><br />
-            <span class="bsub">Toronto &amp; the GTA · 7 days, 7am–9pm</span>
-          </span>
+    <header class="shafa-top">
+      <div class="shafa-top-inner">
+        <a class="shafa-top-brand" href="/" aria-label="Shafa Plumbing Services home">
+          <img src="/assets/home/logo.png" alt="" width="46" height="46">
+          <span><b>Shafa Plumbing Services</b><small>Toronto &amp; the GTA</small></span>
         </a>
-        <nav class="main" aria-label="Main">
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#areas">Areas</a>
-          <a href="#payment">Payment</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="btn btn-call btn-sm header-call" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
+        <nav class="shafa-top-quick" aria-label="Main navigation"><a href="#services">Services</a><a href="#areas">Service Areas</a><a href="/work/">Recent Jobs</a><a href="/contact/">Contact</a></nav>
+        <details class="shafa-menu">
+          <summary>Menu <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <nav class="shafa-menu-panel" aria-label="All site sections">
+            <div class="shafa-menu-group"><b>Find plumbing help</b><a href="#services">Services</a><a href="#areas">Service Areas</a><a href="/contact/">Contact</a></div>
+            <div class="shafa-menu-group"><b>Get to know Shafa</b><a href="/about/">About</a><a href="/work/">Recent Jobs</a><a href="#reviews">Reviews</a></div>
+            <div class="shafa-menu-group"><b>Customer resources</b><a href="/faq/">FAQs</a><a href="/blog/">Guides</a><a href="/pricing/">How Pricing Works</a></div>
+            <div class="shafa-menu-contacts"><a href="tel:+16477103376" target="_top">Call</a><a href="sms:+16477103376" target="_top">Text</a></div>
+          </nav>
+        </details>
+        <a class="shafa-top-call" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
+        <a class="shafa-top-book" href="/book/" target="_blank" rel="noopener">Book Online</a>
       </div>
     </header>
 
@@ -640,18 +658,11 @@
         <div class="hero-bg"><img fetchpriority="high" src="/assets/home/hero-water-heater-repair.webp" alt="Plumber repairing a water heater and copper pipes in a Toronto home" /></div>
         <div class="wrap">
           <div class="hero-in">
-            <h1>Licensed Plumbing Services in Toronto <span class="gold">&amp; the GTA</span></h1>
-            <p class="lede">Emergency calls, drains, installs and all types of plumbing — residential and commercial. We find the problem first, then fix it properly.</p>
+            <h1>Licensed plumbers in Toronto and the GTA</h1>
+            <p class="lede">Repairs, drains and installations for homes and businesses. We find the problem first and confirm your price before any work begins.</p>
             <div class="hero-ctas">
-              <a class="btn btn-call" href="tel:+16477103376" target="_top">Call Now — 647-710-3376</a>
-              <a class="btn btn-wa" href="https://wa.me/16477103376" target="_blank" rel="noopener">WhatsApp Us</a>
-              <a class="btn btn-gold" href="/book/" target="_blank" rel="noopener">Book Online</a>
-            </div>
-            <div class="hero-points">
-              <span><span class="tick">✓</span> Licensed &amp; insured</span>
-              <span><span class="tick">✓</span> 1-year warranty</span>
-              <span><span class="tick">✓</span> Open 7 days, 7am–9pm</span>
-              <span><span class="tick">✓</span> All types of payment accepted</span>
+              <a class="btn btn-call" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
+              <a class="btn btn-gold" href="/book/" target="_blank" rel="noopener">Book online</a>
             </div>
           </div>
         </div>
@@ -671,215 +682,28 @@
       <section id="services">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Our Plumbing Services</h2>
-            <p>One call covers it — emergency repairs, drains, fixtures, water heaters and installs across Toronto, the GTA and Durham Region.</p>
+            <h2>What do you need help with?</h2>
+            <p>Choose a service to see how we can help. Not sure? Call <a href="tel:+16477103376" target="_top">647-710-3376</a> and describe the problem.</p>
           </div>
-          <div class="svc-grid">
-            <div class="svc-card"><a class="sc-main" href="/services/emergency-plumber/" aria-label="Emergency plumbing service page"><img src="/assets/home/emergency-plumber.webp" alt="Emergency plumbing service card — burst pipe, leak, no water" loading="lazy" /><span class="sc-body"><span class="sc-name">Emergency Plumbing</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for emergency plumbing"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for emergency plumbing"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for emergency plumbing"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for emergency plumbing"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/drain-cleaning/"><img src="/assets/home/drain-cleaning.webp" alt="Drain cleaning service card — slow drain, clogged sink or tub" loading="lazy" /><span class="sc-body"><span class="sc-name">Drain Cleaning</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for drain cleaning"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for drain cleaning"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for drain cleaning"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for drain cleaning"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/sump-pump/"><img src="/assets/home/sump-pump.webp" alt="Sump pump service card — basement water, pump not working" loading="lazy" /><span class="sc-body"><span class="sc-name">Sump Pumps</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for sump pumps"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for sump pumps"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for sump pumps"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for sump pumps"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/water-heater/"><img src="/assets/home/water-heater.webp" alt="Water heater repair and installation in Toronto — no hot water, leaking tank" loading="lazy" /><span class="sc-body"><span class="sc-name">Water Heaters</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for water heaters"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for water heaters"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for water heaters"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for water heaters"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/shower-bathtub/" aria-label="Showers and bathtubs service page"><img src="/assets/home/shower-bathtub.webp" alt="Shower and bathtub repair in Toronto — leaks, drips, valves and drains" loading="lazy" /><span class="sc-body"><span class="sc-name">Showers &amp; Bathtubs</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for showers and bathtubs"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for showers and bathtubs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for showers and bathtubs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for showers and bathtubs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/toilet-repair/"><img src="/assets/home/toilet-repair.webp" alt="Toilet repair in Toronto — running, leaking or clogged toilet" loading="lazy" /><span class="sc-body"><span class="sc-name">Toilet Repair</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for toilet repair"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for toilet repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for toilet repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for toilet repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/faucet-sink/" aria-label="Faucets and sinks service page"><img src="/assets/home/faucet-sink.webp" alt="Faucet and sink repair in Toronto — dripping faucet, leaking sink" loading="lazy" /><span class="sc-body"><span class="sc-name">Faucets &amp; Sinks</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for faucets and sinks"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for faucets and sinks"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for faucets and sinks"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for faucets and sinks"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/water-lines/" aria-label="Water lines service page"><img src="/assets/home/water-lines.webp" alt="Water line repair and replacement in Toronto — leaks and low water pressure" loading="lazy" /><span class="sc-body"><span class="sc-name">Water Lines</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for water lines"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for water lines"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for water lines"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for water lines"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/frozen-pipe-repair/"><img src="/assets/home/frozen-pipe-repair.webp" alt="Frozen pipe repair service card — frozen pipe, burst risk" loading="lazy" /><span class="sc-body"><span class="sc-name">Frozen Pipe Repair</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for frozen pipe repair"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for frozen pipe repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for frozen pipe repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for frozen pipe repair"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
-            <div class="svc-card"><a class="sc-main" href="/services/plumbing-installs/" aria-label="Plumbing installs service page"><img src="/assets/home/plumbing-installs.webp" alt="Plumbing installs in Toronto — new fixtures and appliances fitted properly" loading="lazy" /><span class="sc-body"><span class="sc-name">Plumbing Installs</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for installs"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for installs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for installs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for installs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div><div class="svc-card"><a class="sc-main" href="/book/" target="_blank" rel="noopener" aria-label="Repairs and more — book a plumber online"><img src="/assets/home/plumbing-repairs.webp" alt="General plumbing repairs in Toronto — leaks, fixtures and more" loading="lazy" /><span class="sc-body"><span class="sc-name">Repairs &amp; More</span><span class="sc-arrow">→</span></span></a><div class="sc-actions"><div class="sc-ct" role="group" aria-label="Call or text 647-710-3376 for repairs"><a class="sc-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376 for repairs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="sc-ct-sep" aria-hidden="true"></span><a class="sc-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376 for repairs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div><a class="sc-book" href="/book/" target="_blank" rel="noopener" aria-label="Book online for repairs"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14z"/></svg>Book Online</a></div></div>
+          <h3 class="pick-h">Urgent problems</h3>
+          <div class="picks">
+            <a class="pick" href="/services/emergency-plumber/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><span><b>Emergency plumbing</b><span>Burst pipes, flooding, no water</span></span></a>
+            <a class="pick" href="/services/drain-cleaning/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1"/><path d="M12 6.5v1.6M12 15.9v1.6M6.5 12h1.6M15.9 12h1.6M8.1 8.1l1.2 1.2M14.7 14.7l1.2 1.2M15.9 8.1l-1.2 1.2M9.3 14.7l-1.2 1.2"/></svg><span><b>Drain cleaning</b><span>Slow, blocked or backed-up drains</span></span></a>
+            <a class="pick" href="/services/frozen-pipe-repair/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg><span><b>Frozen pipes</b><span>Thawing and burst pipe repair</span></span></a>
           </div>
-
-          <article class="detail" id="emergency-plumber-toronto">
-            <div class="d-img"><img src="/assets/home/emergency-plumber.webp" alt="Emergency plumber in Toronto — burst pipe and leak repair" loading="lazy" /></div>
-            <div>
-              <h3>Emergency Plumber in Toronto</h3>
-              <p>A burst pipe, flooding, a bad leak or no water at all can't wait until Monday. When you call, we find where the problem is, stop the damage, and fix it properly — for homes and businesses across Toronto, the GTA and Durham Region.</p>
-              <p class="d-more">First, if water is spreading, turn off your main water shut-off valve if you can do it safely, then call us. The sooner the water stops, the less damage there is to repair.</p>
-              <ul>
-                <li><span class="tick">✓</span> Burst pipes &amp; major leaks</li>
-                <li><span class="tick">✓</span> Flooding &amp; no-water calls</li>
-                <li><span class="tick">✓</span> Open 7 days a week, 7am–9pm</li>
-                <li><span class="tick">✓</span> Residential &amp; commercial</li>
-              </ul>
-              <p class="signs"><b>Signs it's an emergency:</b> water where it shouldn't be, the sound of running water when everything is off, a sudden drop in water pressure, or a pipe that has already burst.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/emergency-plumber/">Learn more about our emergency plumbing service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="drain-cleaning-toronto">
-            <div class="d-img"><img src="/assets/home/drain-cleaning.webp" alt="Drain cleaning in Toronto — clearing a clogged sink drain" loading="lazy" /></div>
-            <div>
-              <h3>Drain Cleaning in Toronto</h3>
-              <p>Slow drain? Clogged sink or tub? A blocked drain only gets worse — we clear it properly, find what's causing it, and leave the area clean.</p>
-            <ul>
-                <li><span class="tick">✓</span> Drains cleared properly</li>
-                <li><span class="tick">✓</span> Kitchen, bathroom &amp; main drains</li>
-                <li><span class="tick">✓</span> No mess left behind</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> water draining slowly, gurgling sounds from the drain, bad smells coming up from the sink or tub, or water backing up in a sink, tub or floor drain.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/drain-cleaning/">Learn more about our drain cleaning service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="sump-pump-toronto">
-            <div class="d-img"><img src="/assets/home/sump-pump.webp" alt="Sump pump repair and installation in Toronto — protect your basement" loading="lazy" /></div>
-            <div>
-              <h3>Sump Pump Repair &amp; Installation in Toronto</h3>
-              <p>Basement water? Pump not working? Your sump pump is the only thing standing between a heavy rain and a flooded basement. We repair and install sump pumps — check yours before the heavy rain, not after.</p>
-              <ul>
-                <li><span class="tick">✓</span> Pump repair &amp; installs</li>
-                <li><span class="tick">✓</span> Protect your basement</li>
-                <li><span class="tick">✓</span> Check before heavy rain</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> water sitting in the sump pit that isn't draining, a pump that runs non-stop or doesn't run at all, strange noises from the pit, or a musty basement smell after rain.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/sump-pump/">Learn more about our sump pump service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="water-heater-toronto">
-            <div class="d-img"><img src="/assets/home/water-heater.webp" alt="Water heater repair and installation in Toronto" loading="lazy" /></div>
-            <div>
-              <h3>Water Heater Repair &amp; Installation in Toronto</h3>
-              <p>No hot water, a leaking tank, or strange noises from the tank? We repair and install water heaters for homes and businesses across the GTA — and diagnose the real problem before recommending a replacement.</p>
-              <ul>
-                <li><span class="tick">✓</span> Repair &amp; new installs</li>
-                <li><span class="tick">✓</span> Residential &amp; commercial</li>
-                <li><span class="tick">✓</span> We diagnose before recommending replacement</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> showers running cold, rusty-coloured hot water, rumbling or popping sounds from the tank, or water pooling around the base of the heater.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/water-heater/">Learn more about our water heater service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="shower-bathtub-toronto">
-            <div class="d-img"><img src="/assets/home/shower-bathtub.webp" alt="Shower and bathtub repair in Toronto" loading="lazy" /></div>
-            <div>
-              <h3>Shower &amp; Bathtub Repair in Toronto</h3>
-              <p>A leaking shower or tub isn't just annoying — water getting behind tiles and under floors causes real damage over time. We repair shower and bathtub plumbing properly: leaks, drips, valves, drains and fixtures, in homes and businesses across the GTA.</p>
-              <ul>
-                <li><span class="tick">✓</span> Leaks &amp; drips fixed properly</li>
-                <li><span class="tick">✓</span> Shower valves, heads &amp; fixtures</li>
-                <li><span class="tick">✓</span> Tub drains &amp; fixture repair</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> a shower head that won't stop dripping, weak or uneven water pressure, a tub that drains slowly, or damp patches on the wall or ceiling below the bathroom.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/shower-bathtub/">Learn more about our shower &amp; bathtub service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="toilet-repair-toronto">
-            <div class="d-img"><img src="/assets/home/toilet-repair.webp" alt="Toilet repair in Toronto" loading="lazy" /></div>
-            <div>
-              <h3>Toilet Repair in Toronto</h3>
-              <p>Running, leaking, clogged or constantly refilling — toilet problems waste water and money every day they are left. We repair toilets properly, and install new ones cleanly when a repair no longer makes sense.</p>
-              <ul>
-                <li><span class="tick">✓</span> Leaks, running toilets &amp; clogs</li>
-                <li><span class="tick">✓</span> Repair or full replacement</li>
-                <li><span class="tick">✓</span> New toilets installed cleanly</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> a toilet that runs on its own or refills every few minutes, water leaking at the base, a weak flush, or a toilet that needs two flushes to clear.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/toilet-repair/">Learn more about our toilet repair service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="faucet-sink-toronto">
-            <div class="d-img"><img src="/assets/home/faucet-sink.webp" alt="Faucet and sink repair in Toronto" loading="lazy" /></div>
-            <div>
-              <h3>Faucet &amp; Sink Repair in Toronto</h3>
-              <p>A dripping faucet wastes water around the clock and only gets worse. We repair and install faucets and sinks in kitchens and bathrooms — fixing the leak at its source, not just tightening what's loose — for homes and businesses across Toronto and the GTA.</p>
-            <ul>
-                <li><span class="tick">✓</span> Dripping &amp; leaking faucets</li>
-                <li><span class="tick">✓</span> Kitchen &amp; bathroom sinks</li>
-                <li><span class="tick">✓</span> Repair or full replacement</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> a faucet that drips after it's turned off, water pooling under the sink, stiff or squeaky handles, or rust and staining around the base.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/faucet-sink/">Learn more about our faucet &amp; sink service →</a></p>
-              </div>
-          </article>
-
-
-          <article class="detail" id="water-lines-toronto">
-            <div class="d-img"><img src="/assets/home/water-lines.webp" alt="Water line repair and replacement in Toronto" loading="lazy" /></div>
-            <div>
-              <h3>Water Line Repair &amp; Replacement in Toronto</h3>
-              <p>Your water line brings every drop of water into your home or business — when it leaks or fails, everything suffers. We diagnose water line problems properly, then repair or replace the line so your pressure and water quality are back to normal.</p>
-              <ul>
-                <li><span class="tick">✓</span> Water line leak repair</li>
-                <li><span class="tick">✓</span> Low water pressure problems</li>
-                <li><span class="tick">✓</span> Line repair &amp; replacement</li>
-                <li><span class="tick">✓</span> Residential &amp; commercial</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> water pressure dropping across the whole house, discoloured water from every tap, wet or soggy patches in the yard, or a water bill that's suddenly much higher.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/water-lines/">Learn more about our water line service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="frozen-pipe-repair-toronto">
-            <div class="d-img"><img src="/assets/home/frozen-pipe-repair.webp" alt="Frozen pipe repair in Toronto — frozen pipe, burst risk" loading="lazy" /></div>
-            <div>
-              <h3>Frozen Pipe Repair in Toronto</h3>
-              <p>Frozen pipe? Burst risk? In a Toronto winter, a frozen pipe can burst and flood a home in hours. We thaw frozen pipes, repair burst ones, and show you how to help stop it happening again this winter.</p>
-              <ul>
-                <li><span class="tick">✓</span> Frozen pipe repair</li>
-                <li><span class="tick">✓</span> Burst pipe emergencies</li>
-                <li><span class="tick">✓</span> Advice to help stop it freezing again</li>
-              </ul>
-              <p class="signs"><b>Signs you need this:</b> no water from a tap on a cold morning, frost on exposed pipes, or a pipe that looks swollen or bulging. If a pipe has burst, turn off the main water and call us.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/frozen-pipe-repair/">Learn more about our frozen pipe repair service →</a></p>
-              </div>
-          </article>
-
-          <article class="detail" id="plumbing-installs-toronto">
-            <div class="d-img"><img src="/assets/home/plumbing-installs.webp" alt="Plumbing installs in Toronto — new fixtures and appliances fitted properly" loading="lazy" /></div>
-            <div>
-              <h3>Plumbing Installs in Toronto — Fixtures &amp; Appliances</h3>
-              <p>New fixture or new appliance? A plumbing install done properly the first time helps prevent leaks, callbacks and water damage later. We install toilets, faucets, sinks, showers, water heaters and sump pumps, and hook up appliances like washers — fitted, connected and tested before we leave.</p>
-              <ul>
-                <li><span class="tick">✓</span> Toilets, faucets, sinks &amp; showers</li>
-                <li><span class="tick">✓</span> Water heaters &amp; sump pumps</li>
-                <li><span class="tick">✓</span> Washer &amp; appliance hookups</li>
-              </ul>
-              <p class="signs"><b>Before you book:</b> bought a new fixture or appliance already? We can install the one you have — or advise you on the right one before you buy.</p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            <p class="d-more"><a href="/services/plumbing-installs/">Learn more about our plumbing installs service →</a></p>
-              </div>
-          </article>
+          <h3 class="pick-h">Repairs and replacement</h3>
+          <div class="picks">
+            <a class="pick" href="/services/water-heater/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="4.5" width="11" height="15" rx="2.5"/><path d="M9.5 4.5v-2M14.5 4.5v-2M8.5 19.5v2M15.5 19.5v2M12 9.2c1.9 2 2.3 3 2.3 4a2.3 2.3 0 0 1-4.6 0c0-1 .4-2 2.3-4Z"/></svg><span><b>Water heaters</b><span>No hot water, leaks, new tanks</span></span></a>
+            <a class="pick" href="/services/toilet-repair/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h5v8H6zM4.5 11h15c0 4-2.3 6.2-5.5 6.8V21H8v-3.6C5.800 16.300 4.500 14 4.500 11Z"/></svg><span><b>Toilets</b><span>Running, leaking or clogged</span></span></a>
+            <a class="pick" href="/services/faucet-sink/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1h-4v-1a1 1 0 0 0-1-1H3zM8 9V5M5 5h6M15 18.200v2.300"/></svg><span><b>Faucets and sinks</b><span>Drips, leaks and new fixtures</span></span></a>
+            <a class="pick" href="/services/shower-bathtub/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.500h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6.500 19.500V21.500M17.500 19.500V21.500M6 12.500V5.500a2.500 2.500 0 0 1 5 0M9 6.500h4"/></svg><span><b>Showers and bathtubs</b><span>Leaks, valves and drains</span></span></a>
+            <a class="pick" href="/services/water-lines/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500h8a6 6 0 0 1 6 6v8M2.500 13h6.500a2 2 0 0 1 2 2v6.500M9.500 21.500h8.500M2.500 6v8.500"/></svg><span><b>Water lines</b><span>Leaks and low pressure</span></span></a>
+            <a class="pick" href="/services/sump-pump/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v9.500a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M5 14c1.700-1.200 3-1.200 4.700 0s3 1.200 4.600 0 3-1.200 4.700 0M12 11V2.500M9 5.500l3-3 3 3"/></svg><span><b>Sump pumps</b><span>Repair and installation</span></span></a>
+          </div>
+          <h3 class="pick-h">More services</h3>
+          <div class="areas">
+            <a href="/services/plumbing-installs/">Fixture and appliance installs</a><a href="/services/leak-detection/">Leak detection</a><a href="/services/sewer-repair/">Sewer repair</a><a href="/services/drain-camera-inspection/">Drain camera inspection</a><a href="/services/hydro-jetting/">Hydro jetting</a><a href="/services/backwater-valve-installation/">Backwater valves</a><a href="/services/basement-flooding-subsidy/">Basement flooding subsidy</a><a href="/services/kitec-plumbing-replacement/">Kitec replacement</a><a href="/services/condo-plumbing/">Condo plumbing</a>
+          </div>
         </div>
       </section>
 
@@ -901,8 +725,8 @@
       <section class="alt" id="recent-work">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Recent Jobs Near You</h2>
-            <p>Real work from real homes across Toronto &amp; the GTA — done by Shafa Plumbing Services.</p>
+            <h2>Recent jobs</h2>
+            <p>Our own work in homes across Toronto and the GTA.</p>
           </div>
           <div class="job-grid">
             <figure class="job-card">
@@ -910,7 +734,6 @@
               <figcaption>
                 <span class="job-name">Water Heater Installed</span>
                 <span class="job-area">Scarborough</span>
-                <span class="job-badge done">Job done ✓</span>
               </figcaption>
             </figure>
             <figure class="job-card">
@@ -918,7 +741,6 @@
               <figcaption>
                 <span class="job-name">Sink Drain &amp; Trap Replaced</span>
                 <span class="job-area">Toronto</span>
-                <span class="job-badge done">Job done ✓</span>
               </figcaption>
             </figure>
             <figure class="job-card">
@@ -926,7 +748,6 @@
               <figcaption>
                 <span class="job-name">Kitchen Drain Rebuilt</span>
                 <span class="job-area">North York</span>
-                <span class="job-badge done">Job done ✓</span>
               </figcaption>
             </figure>
             <figure class="job-card">
@@ -934,7 +755,6 @@
               <figcaption>
                 <span class="job-name">Shower Valve Install</span>
                 <span class="job-area">Etobicoke</span>
-                <span class="job-badge prog">In progress</span>
               </figcaption>
             </figure>
             <figure class="job-card">
@@ -942,14 +762,10 @@
               <figcaption>
                 <span class="job-name">Water Filtration Serviced</span>
                 <span class="job-area">Toronto &amp; GTA</span>
-                <span class="job-badge done">Job done ✓</span>
               </figcaption>
             </figure>
           </div>
-          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px">
-            <a class="btn btn-call" href="tel:+16477103376">Call 647-710-3376</a>
-            <a class="btn btn-gold" href="/book/" target="_blank" rel="noopener">Book Online</a>
-          </div>
+          <p class="after"><a class="btn btn-navy" href="/work/">See more recent jobs</a></p>
         </div>
       </section>
 
@@ -958,14 +774,14 @@
         <div class="wrap why-grid">
           <div>
             <div class="sec-head" style="margin-bottom:0">
-              <h2>Why Choose Shafa Plumbing Services</h2>
+              <h2>How we work</h2>
               <p>Shafa Plumbing Services is a licensed, insured plumbing company based in Scarborough, serving Toronto, the GTA and Durham Region — homes and businesses, 7 days a week.</p>
             </div>
             <ul class="why-list">
-              <li><span class="n">1</span><span><b>We diagnose first</b><span>We find the real problem before we fix anything — no guessing, no unnecessary work.</span></span></li>
-              <li><span class="n">2</span><span><b>Licensed &amp; insured</b><span>Your home or business is protected while we work.</span></span></li>
-              <li><span class="n">3</span><span><b>1-year warranty</b><span>Eligible leak repairs are covered for one year.</span></span></li>
-              <li><span class="n">4</span><span><b>Open when you need us</b><span>7 days a week, 7am–9pm — including weekends, for emergencies and planned work alike.</span></span></li>
+              <li><span class="n" aria-hidden="true">✓</span><span><b>We diagnose first</b><span>We find the real problem before we fix anything — no guessing, no unnecessary work.</span></span></li>
+              <li><span class="n" aria-hidden="true">✓</span><span><b>Licensed &amp; insured</b><span>Your home or business is protected while we work.</span></span></li>
+              <li><span class="n" aria-hidden="true">✓</span><span><b>1-year warranty</b><span>Eligible leak repairs are covered for one year.</span></span></li>
+              <li><span class="n" aria-hidden="true">✓</span><span><b>Open when you need us</b><span>7 days a week, 7am–9pm — including weekends, for emergencies and planned work alike.</span></span></li>
             </ul>
           </div>
           <div>
@@ -976,20 +792,14 @@
 
       <!-- ================= REVIEWS ================= -->
       <section class="alt" id="reviews">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>What Our Customers Say</h2>
-            <p>Every review below is a real Google review, rated 5 stars.</p>
+        <div class="wrap rate">
+          <div>
+            <h2>Rated 5.0 on Google</h2>
+            <p>Read what customers say on our Google profile. If we have worked for you, we would be glad to hear how it went.</p>
           </div>
-          <div class="rev-summary">
-            <span class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</span>
-            <strong style="font-size:19px">5.0 on Google</strong>
-            <a class="btn btn-navy btn-sm" href="https://g.page/r/CdxyuRv3Ga37EAI/review" target="_blank" rel="noopener">Leave Us a Review</a>
-          </div>
-          <div class="rev-grid">
-            <div class="rev-card"><span class="stars">★★★★★</span><div class="rname">James Hebrio</div><div class="rsrc">Google review</div><div class="rjob">Kitchen sink job</div></div>
-            <div class="rev-card"><span class="stars">★★★★★</span><div class="rname">Sher</div><div class="rsrc">Google review</div><div class="rjob">Clogged drains</div></div>
-            <div class="rev-card"><span class="stars">★★★★★</span><div class="rname">Ima Cummer</div><div class="rsrc">Google review</div><div class="rjob">Repair visit — arrived on time, parts on hand</div></div>
+          <div class="rate-b">
+            <a class="btn btn-navy" href="https://share.google/AWJ4xxNmodCNWqbVT" target="_blank" rel="noopener">Read our reviews</a>
+            <a class="btn btn-line" href="https://g.page/r/CdxyuRv3Ga37EAI/review" target="_blank" rel="noopener">Leave a review</a>
           </div>
         </div>
       </section>
@@ -998,286 +808,43 @@
       <section id="areas">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Plumber Near You — Areas We Serve</h2>
-            <p>If you're searching for a plumber near me in the GTA, you're in the right place — based in Scarborough, we serve homes and businesses across Toronto, the GTA and Durham Region. Tap your area for local details — or just call, we cover all of them.</p>
+            <h2>Where we work</h2>
+            <p>We are based in Scarborough and serve Toronto, the GTA and Durham Region. Choose your area, or call to check an address.</p>
           </div>
-          <div class="areas">
-            <a href="/areas/toronto/">Toronto</a><a href="/areas/scarborough/">Scarborough</a><a href="/areas/north-york/">North York</a><a href="/areas/etobicoke/">Etobicoke</a><a href="/areas/east-york/">East York</a><a href="/areas/markham/">Markham</a><a href="/areas/richmond-hill/">Richmond Hill</a><a href="/areas/pickering/">Pickering</a><a href="/areas/ajax/">Ajax</a><a href="/areas/oshawa/">Oshawa</a><a href="#also-serving">Durham Region</a>
+          <div class="areas" id="also-serving">
+            <a href="/areas/toronto/">Toronto</a><a href="/areas/scarborough/">Scarborough</a><a href="/areas/north-york/">North York</a><a href="/areas/etobicoke/">Etobicoke</a><a href="/areas/east-york/">East York</a><a href="/areas/markham/">Markham</a><a href="/areas/richmond-hill/">Richmond Hill</a><a href="/areas/pickering/">Pickering</a><a href="/areas/ajax/">Ajax</a><a href="/areas/oshawa/">Oshawa</a>
           </div>
-
-          <h3 class="svc-subhead">Your Local Plumber, Area by Area</h3>
-          <p class="svc-subnote">Every area gets the same service: a licensed, insured plumber, a 1-year warranty on eligible leak repairs, and honest diagnosis before any repair. Open 7 days a week, 7am–9pm.</p>
-
-          <div class="area-grid" style="margin-top:26px">
-            <article class="area-card" id="plumber-toronto">
-              <h3>Downtown, Midtown &amp; Uptown Toronto Plumber</h3>
-              <p>From Harbourfront condos to older homes in the Annex, we handle leaks, backed-up drains and plumbing repairs. Tell us when you book if building management controls the water shutoff.</p>
-              <ul>
-                <li><span class="tick">✓</span> Homes, condos &amp; commercial</li>
-                <li><span class="tick">✓</span> Toilets, faucets, sinks &amp; showers</li>
-                <li><span class="tick">✓</span> Water lines &amp; new installs</li>
-              </ul>
-              <p><a href="/areas/toronto/#downtown">Downtown</a> · <a href="/areas/toronto/#midtown">Midtown</a> · <a href="/areas/toronto/#uptown">Uptown</a> · <a href="/services/condo-plumbing/">Condo plumbing</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-north-york">
-              <h3>Plumber in North York</h3>
-              <p>North York homes and businesses count on us for dependable plumbing, 7 days a week. Slow drains, running toilets, sump pump worries before a storm. Call us so we can plan the visit around the problem and, for condos, building access.</p>
-              <ul>
-                <li><span class="tick">✓</span> Emergency calls, 7am–9pm</li>
-                <li><span class="tick">✓</span> Drain cleaning &amp; fixture repair</li>
-                <li><span class="tick">✓</span> Sump pump repair &amp; installation</li>
-              </ul>
-              <p><a href="/areas/north-york/">Plumbing service in North York &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-east-york">
-              <h3>Plumber in East York</h3>
-              <p>From Leaside to the Danforth area, we help with recurring drain backups, sump pump trouble and active leaks. Tell us which fixtures are backing up so we can plan what to check first.</p>
-              <ul>
-                <li><span class="tick">✓</span> Recurring drain backups</li>
-                <li><span class="tick">✓</span> Sump pump repair &amp; installation</li>
-                <li><span class="tick">✓</span> Leak detection &amp; plumbing repairs</li>
-              </ul>
-              <p><a href="/areas/east-york/">Plumbing service in East York &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-etobicoke">
-              <h3>Plumber in Etobicoke</h3>
-              <p>From Etobicoke's lakeside homes to its family neighbourhoods and businesses, we bring the same licensed, insured plumbing service — emergency repairs, drains, water heaters and installs, with no guessing about what's wrong.</p>
-              <ul>
-                <li><span class="tick">✓</span> Emergency plumbing &amp; repairs</li>
-                <li><span class="tick">✓</span> Water heater repair &amp; installation</li>
-                <li><span class="tick">✓</span> Frozen &amp; burst pipe repair</li>
-              </ul>
-              <p><a href="/areas/etobicoke/">Plumbing service in Etobicoke &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-scarborough">
-              <h3>Plumber in Scarborough</h3>
-              <p>Scarborough is our home base. From older homes with aging drains and water lines to busy family homes and local businesses, we handle the plumbing Scarborough calls us for every week — emergencies, repairs and installs, done properly the first time.</p>
-              <ul>
-                <li><span class="tick">✓</span> Emergency plumbing &amp; leak repair</li>
-                <li><span class="tick">✓</span> Drain cleaning &amp; clogged drains</li>
-                <li><span class="tick">✓</span> Water heaters, sump pumps &amp; frozen pipes</li>
-              </ul>
-              <p><a href="/areas/scarborough/">Plumbing service in Scarborough &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-markham">
-              <h3>Plumber in Markham</h3>
-              <p>Markham homeowners and businesses call us for clean, careful plumbing work — new installs fitted properly, drains cleared without the mess, and water heaters repaired or replaced when it actually makes sense.</p>
-              <ul>
-                <li><span class="tick">✓</span> Installs — fixtures &amp; appliances</li>
-                <li><span class="tick">✓</span> Drain cleaning, kitchen &amp; bathroom</li>
-                <li><span class="tick">✓</span> Water heaters &amp; water lines</li>
-              </ul>
-              <p><a href="/areas/markham/">Plumbing service in Markham &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-richmond-hill">
-              <h3>Plumber in Richmond Hill</h3>
-              <p>In Richmond Hill we look after homes and businesses with the full range of plumbing services — from a leaking faucet or running toilet to a flooded-basement sump pump emergency — 7 days a week, 7am–9pm.</p>
-              <ul>
-                <li><span class="tick">✓</span> Toilets, faucets, sinks &amp; showers</li>
-                <li><span class="tick">✓</span> Sump pumps &amp; basement protection</li>
-                <li><span class="tick">✓</span> Emergency repairs &amp; installs</li>
-              </ul>
-              <p><a href="/areas/richmond-hill/">Plumbing service in Richmond Hill &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="plumber-pickering">
-              <h3>Plumber in Pickering</h3>
-              <p>Pickering and Durham Region are part of our regular service area. Frozen pipes in winter, sump pumps in the spring rains, drains and water heaters all year — one call to a licensed plumber covers it.</p>
-              <ul>
-                <li><span class="tick">✓</span> Frozen pipe repair &amp; prevention</li>
-                <li><span class="tick">✓</span> Sump pump repair &amp; installation</li>
-                <li><span class="tick">✓</span> Drains, water heaters &amp; emergencies</li>
-              </ul>
-              <p><a href="/areas/pickering/">Plumbing service in Pickering &rarr;</a></p>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-
-            <article class="area-card" id="also-serving">
-              <h3>Also Serving the Rest of the GTA &amp; Durham</h3>
-              <p>Don't see your area above? We also serve Ajax, Oshawa and the wider Durham Region. If you're anywhere in Toronto, the GTA or Durham, call us — if we can help, we'll book you in.</p>
-              <ul>
-                <li><span class="tick">✓</span> <a href="/areas/ajax/">Ajax</a> · <a href="/areas/oshawa/">Oshawa</a></li>
-                <li><span class="tick">✓</span> Durham Region</li>
-                <li><span class="tick">✓</span> Residential &amp; commercial</li>
-              </ul>
-              <div class="cta-row">
-                <a class="btn btn-call btn-sm" href="tel:+16477103376" target="_top">Call 647-710-3376</a>
-                <a class="btn btn-navy btn-sm" href="/book/" target="_blank" rel="noopener">Book Online</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= PAYMENT ================= -->
-      <section class="alt" id="payment">
-        <div class="wrap">
-          <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
-            <h2>We Take All Types of Payment</h2>
-            <p>Pay the way that suits you — no need to have cash on hand. We accept all types of payment for every job, big or small.</p>
-          </div>
-          <div class="pay-grid">
-            <div class="pay-card">
-              <div class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></div>
-              <b>Cash</b>
-              <span>Cash payment accepted</span>
-            </div>
-            <div class="pay-card">
-              <div class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-              <b>Debit Card</b>
-              <span>Pay by debit card</span>
-            </div>
-            <div class="pay-card">
-              <div class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
-              <b>Credit Cards</b>
-              <span>Credit cards accepted</span>
-            </div>
-            <div class="pay-card">
-              <div class="pay-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
-              <b>E-Transfer</b>
-              <span>Interac E-Transfer accepted</span>
-            </div>
-          </div>
-          <p class="pay-note">Questions about paying for a job? Call us on <a href="tel:+16477103376" target="_top">647-710-3376</a> — we&rsquo;ll sort it out before we start.</p>
         </div>
       </section>
 
       <!-- ================= BOOKING ================= -->
-            <section id="faq">
+            <section class="alt" id="faq">
         <div class="wrap">
           <div class="sec-head">
-            <h2>Frequently Asked Questions</h2>
+            <h2>Common questions</h2>
           </div>
-          <div class="faq-list"> <div class="faq-item"><h3>How much does a plumber charge to replace a toilet?</h3><p>Price depends on toilet type, floor condition, flange and water line. We check first and confirm exact price before work begins.</p></div> <div class="faq-item"><h3>Do plumbers install dishwashers?</h3><p>Yes. We connect water, drain and shut-off valve, then test for leaks.</p></div> <div class="faq-item"><h3>Who pays for plumbing repairs in a condo?</h3><p>Usually owner pays inside unit. Condo corporation pays common pipes. Check condo rules first.</p></div> <div class="faq-item"><h3>How much does it cost to replace galvanized pipes?</h3><p>Depends on pipe length, access and walls. We inspect and confirm exact price before work.</p></div> <div class="faq-item"><h3>How much does it cost to fix a burst pipe?</h3><p>Depends on location and damage. Shut main water off and call. Exact price confirmed before repair.</p></div>
-            <div class="faq-item">
-              <h3>How much does a plumber cost?</h3>
-              <p>Every job is different, so we find the cause first and confirm your price before any work begins — no surprises, no open-ended billing.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Are you open on weekends?</h3>
-              <p>Yes — we are open 7 days a week, 7am–9pm. Call, text or book online any day.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Are you licensed and insured?</h3>
-              <p>Yes. Shafa Plumbing Services is licensed and insured, and eligible leak repairs are covered by a 1-year warranty.</p>
-            </div>
-            <div class="faq-item">
-              <h3>How do I book a plumber?</h3>
-              <p>Request a visit online with your preferred time; no account is needed. We’ll text you to confirm. You can also call or text 647-710-3376. We take bookings 7 days a week, 7am–9pm.</p>
-            </div>
-            <div class="faq-item">
-              <h3>Which areas do you serve?</h3>
-              <p>Toronto, Scarborough, North York, Etobicoke, East York, Markham, Richmond Hill, Pickering, Ajax, Oshawa and the rest of the GTA and Durham Region.</p>
-            </div>
-            <div class="faq-item">
-              <h3>What payment methods do you accept?</h3>
-              <p>We accept all types of payment — cash, debit, credit cards and e-transfer.</p>
-            </div>
+          <div class="faq-list">
+            <div class="faq-item"><h3>How much does a plumber cost?</h3><p>Every job is different, so we find the cause first and confirm your price before any work begins — no surprises, no open-ended billing.</p></div>
+            <div class="faq-item"><h3>How do I book a plumber?</h3><p>Request a visit online with your preferred time; no account is needed. We’ll text you to confirm. You can also call or text 647-710-3376. We take bookings 7 days a week, 7am–9pm.</p></div>
+            <div class="faq-item"><h3>Are you open on weekends?</h3><p>Yes — we are open 7 days a week, 7am–9pm. Call, text or book online any day.</p></div>
+            <div class="faq-item"><h3>Are you licensed and insured?</h3><p>Yes. Shafa Plumbing Services is licensed and insured, and eligible leak repairs are covered by a 1-year warranty.</p></div>
+            <div class="faq-item"><h3>Who pays for plumbing repairs in a condo?</h3><p>Usually the owner pays for plumbing inside the unit, and the condo corporation pays for shared pipes. Check your condo's rules first.</p></div>
           </div>
+          <p class="after"><a class="btn btn-navy" href="/faq/">See all questions</a> <a class="btn btn-line" href="/pricing/">How our pricing works</a></p>
         </div>
       </section>
 
       <section class="book" id="book">
-        <div class="wrap">
-          <h2>Book a Plumber — Shafa Plumbing Services</h2>
-          <p>Request a visit online with your preferred day and time. We’re open 7 days a week, 7am–9pm, and we’ll text you to confirm before we come.</p>
-          <div class="book-steps" aria-label="How booking works">
-            <div class="bstep"><span class="bnum">1</span><span>Pick your service</span></div>
-            <div class="bstep"><span class="bnum">2</span><span><a href="/book/" target="_blank" rel="noopener">Pick your time</a></span></div>
-            <div class="bstep"><span class="bnum">3</span><span>We confirm by text</span></div>
+        <div class="wrap" id="contact">
+          <h2>Get a plumber</h2>
+          <p>Leaking now? Call. For everything else, choose what is easiest for you.</p>
+          <div class="get">
+            <a class="get-c" href="tel:+16477103376" target="_top"><b>Call</b><span>647-710-3376</span><small>Best for urgent problems</small></a>
+            <a class="get-c" href="/book/" target="_blank" rel="noopener"><b>Book online</b><span>Pick a day and time</span><small>We confirm by text</small></a>
+            <a class="get-c" href="https://wa.me/16477103376" target="_blank" rel="noopener"><b>WhatsApp</b><span>Send a message or photo</span><small>Same number</small></a>
+            <a class="get-c" href="mailto:info@shafaplumbing.ca"><b>Email</b><span>info@shafaplumbing.ca</span><small>For quotations</small></a>
           </div>
-          <div class="book-grid">
-            <div class="book-card">
-              <h3>Online Booking</h3>
-              <p>Choose your preferred day and time. We’ll text you to confirm. No account needed.</p>
-              <a class="btn btn-gold" href="/book/" target="_blank" rel="noopener">Book Online</a>
-            </div>
-            <div class="book-card">
-              <h3>Call or Text</h3>
-              <p>In a hurry, or not sure what you need? Call or text us and we&rsquo;ll book you in.</p>
-              <div class="book-ct" role="group" aria-label="Call or text 647-710-3376"><a class="book-ct-call" href="tel:+16477103376" target="_top" aria-label="Call 647-710-3376"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>Call</a><span class="book-ct-sep" aria-hidden="true"></span><a class="book-ct-text" href="sms:+16477103376" target="_top" aria-label="Text 647-710-3376"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Text</a></div>
-            </div>
-          </div>
-          <p class="fineprint">Booking hours: 7 days a week, 7am–9pm. We take all types of payment — cash, debit, credit cards and E-Transfer.</p>
-        </div>
-      </section>
-
-      <!-- ================= CONTACT ================= -->
-      <section id="contact">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Contact Shafa Plumbing Services</h2>
-            <p>Call or WhatsApp for emergencies and bookings — or email us for a quotation.</p>
-          </div>
-          <div class="contact-grid">
-            <div class="c-card">
-              <div class="clabel">Call / WhatsApp</div>
-              <div class="cval"><a href="tel:+16477103376" target="_top">647-710-3376</a></div>
-              <div class="csub">Main number — calls &amp; WhatsApp</div>
-            </div>
-            <div class="c-card">
-              <div class="clabel">Quotations</div>
-              <div class="cval"><a href="mailto:info@shafaplumbing.ca">info@shafaplumbing.ca</a></div>
-              <div class="csub">Email us for a quotation</div>
-            </div>
-            <div class="c-card">
-              <div class="clabel">Hours</div>
-              <div class="cval">7am–9pm</div>
-              <div class="csub">Open 7 days a week</div>
-            </div>
-            <div class="c-card">
-              <div class="clabel">Service Area</div>
-              <div class="cval">Toronto &amp; the GTA</div>
-              <div class="csub">Including Durham Region · Based in Scarborough</div>
-            </div>
-            <div class="c-card">
-              <div class="clabel">Payment</div>
-              <div class="cval">All Types Accepted</div>
-              <div class="csub">Cash · Debit · Credit cards · E-Transfer</div>
-            </div>
-            <div class="c-card">
-              <div class="clabel">On Google</div>
-              <div class="cval"><a href="https://share.google/AWJ4xxNmodCNWqbVT" target="_blank" rel="noopener">Find Us on Google</a></div>
-              <div class="csub">Rated 5.0 ★ — read our reviews or leave us one</div>
-            </div>
-          </div>
+          <p class="fineprint" id="payment">Open 7 days a week, 7am–9pm. We accept cash, debit, credit cards and e-Transfer.</p>
         </div>
       </section>
     </main>
